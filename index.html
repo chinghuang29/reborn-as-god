@@ -16721,7 +16721,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     }
     if (hasFire(s) && s.fire.fuel < 18) return A("danger", `${eraInfo(s).hub}\u7684\u706B\u5FEB\u7184\u4E86`, s.wood > 3 ? "\u65CF\u4EBA\u6703\u4F86\u6DFB\u67F4\uFF0C\u9EDE\u5B83\u4E5F\u80FD\u88DC\u6EFF" : "\u6C92\u6709\u5EFA\u6750\u4E86\uFF0C\u53EF\u63D0\u9AD8\u795E\u8AED\u300C\u5EFA\u8A2D\u300D", s.wood > 3 ? { tool: "inspire" } : { focus: "build" });
     if (s.forecast && ["horde", "alliance", "siege"].includes(s.forecast.kind) && s.focus.guard < 3) return A("todo", "\u5927\u8ECD\u5C07\u81F3", "\u8981\u591A\u6D3E\u4EBA\u5B88\uFF0C\u9084\u662F\u4FDD\u4F4F\u751F\u7522\uFF1F", { focus: "guard" }, "army");
-    if (s.food < n * 1.2 && s.focus.food < 3) return A("todo", `\u5B58\u7CE7\u53EA\u5269 ${s.food} \u4EFD`, "\u5148\u9867\u54EA\u4E00\u982D\uFF1F", { focus: "food" }, "food");
+    if (s.food < n * 1.2 && s.focus.food < 3) return A("todo", `\u5B58\u7CE7\u53EA\u5269 ${Math.floor(s.food)} \u4EFD`, "\u5148\u9867\u54EA\u4E00\u982D\uFF1F", { focus: "food" }, "food");
     const g2 = growth(s);
     if (g2.stop === "home") return s.homeAsk ? A("calm", "\u6B63\u5728\u52A0\u84CB\u4F4F\u5B85", `\u80FD\u4F4F ${capacity(s)} \u4EBA\uFF0C\u84CB\u5230 ${s.homeAsk} \u4EBA\u70BA\u6B62`) : A("todo", "\u4F4F\u6240\u6EFF\u4E86\uFF0C\u4EBA\u53E3\u505C\u6B62\u6210\u9577", `${n} \u4EBA\u5DF2\u7D93\u4F4F\u6EFF\u3002\u8981\u4E0D\u8981\u52A0\u84CB\uFF1F`, { focus: "build" }, "homes");
     const road = pathOpen(s);
@@ -16765,7 +16765,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const site = s.shelters.find((b) => !b.done && (b.kind === "civic" || b.kind === "landmark"));
       const price = town.kind === "civic" ? COIN.civic[eraIndex(s)] : COIN.landmark[eraIndex(s)];
       if (site) return A("calm", `\u6B63\u5728\u8208\u5EFA${buildingName(site)}`, town.label);
-      if (s.stock.coin < price) return A("calm", "\u7B49\u516C\u6B3E\u5B58\u5920\u5C31\u52D5\u5DE5", `${town.label}\u3002\u9700\u8981\u9322\u5E63 ${price}\uFF0C\u73FE\u5728 ${s.stock.coin}`);
+      if (s.stock.coin < price) return A("calm", "\u7B49\u516C\u6B3E\u5B58\u5920\u5C31\u52D5\u5DE5", `${town.label}\u3002\u9700\u8981\u9322\u5E63 ${price}\uFF0C\u73FE\u5728 ${Math.floor(s.stock.coin)}`);
       return A("todo", town.kind === "civic" ? "\u9084\u7F3A\u516C\u5171\u5EFA\u7BC9" : "\u8A72\u84CB\u5730\u6A19\u4E86", `${town.label}\u3002\u5230\u300C\u6CBB\u7406\u300D\u8B93\u5DE5\u73ED\u512A\u5148\u8655\u7406`, s.focus.build >= 3 ? null : { focus: "build" });
     }
     const links = goal.find((c) => c.kind === "world");
@@ -16781,12 +16781,12 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         const stuck = s.shelters.some((b) => b.done ? b.job?.plan?.short : b.plan.short);
         const need = Math.max(4, Math.round((s.plan?.cost.wood ?? PLAN.units) * 0.5));
         const up = s.era !== "paleo" && s.shelters.some((b) => b.done && b.kind === "hut" && b.plan.people < 8);
-        const why = stuck ? "\u5DE5\u5730\u7F3A\u5EFA\u6750\uFF0C\u505C\u5DE5\u4E2D" : busy ? "\u65CF\u4EBA\u6B63\u5728\u65BD\u5DE5" : s.food <= n * 0.8 ? "\u5B58\u7CE7\u592A\u5C11\uFF0C\u65CF\u4EBA\u4E0D\u6562\u64F4\u5EFA" : s.wood < need ? `\u5EFA\u6750\u4E0D\u8DB3 ${s.wood}\uFF0F${need}` : up ? s.crowded ? "\u6C92\u6709\u7A7A\u5730\u4E86\uFF0C\u65CF\u4EBA\u6703\u628A\u5C0F\u5C4B\u6539\u5EFA\u6210\u5927\u5C4B" : "\u65CF\u4EBA\u6E96\u5099\u84CB\u65B0\u623F" : s.crowded ? LAND.camps[s.era] > s.camps.length ? "\u7A7A\u5730\u7528\u5B8C\u4E86\uFF0C\u53EF\u4EE5\u9EDE\u9060\u8655\u7A7A\u5730\u958B\u62D3\u5206\u6751" : "\u7A7A\u5730\u7528\u5B8C\u4E86\uFF0C\u53EF\u5347\u7D1A\u5929\u8CE6\u300C\u5EE3\u5EC8\u300D" : "\u65CF\u4EBA\u6E96\u5099\u84CB\u65B0\u623F";
+        const why = stuck ? "\u5DE5\u5730\u7F3A\u5EFA\u6750\uFF0C\u505C\u5DE5\u4E2D" : busy ? "\u65CF\u4EBA\u6B63\u5728\u65BD\u5DE5" : s.food <= n * 0.8 ? "\u5B58\u7CE7\u592A\u5C11\uFF0C\u65CF\u4EBA\u4E0D\u6562\u64F4\u5EFA" : s.wood < need ? `\u5EFA\u6750\u4E0D\u8DB3 ${Math.floor(s.wood)}\uFF0F${need}` : up ? s.crowded ? "\u6C92\u6709\u7A7A\u5730\u4E86\uFF0C\u65CF\u4EBA\u6703\u628A\u5C0F\u5C4B\u6539\u5EFA\u6210\u5927\u5C4B" : "\u65CF\u4EBA\u6E96\u5099\u84CB\u65B0\u623F" : s.crowded ? LAND.camps[s.era] > s.camps.length ? "\u7A7A\u5730\u7528\u5B8C\u4E86\uFF0C\u53EF\u4EE5\u9EDE\u9060\u8655\u7A7A\u5730\u958B\u62D3\u5206\u6751" : "\u7A7A\u5730\u7528\u5B8C\u4E86\uFF0C\u53EF\u5347\u7D1A\u5929\u8CE6\u300C\u5EE3\u5EC8\u300D" : "\u65CF\u4EBA\u6E96\u5099\u84CB\u65B0\u623F";
         return A("todo", "\u4F4F\u6240\u6EFF\u4E86", `${people.label}\u3002${why}`, s.focus.build >= 3 ? null : { focus: "build" }, "homes");
       }
       if (!late && createWait(s) <= 0 && s.godPower >= godCost(s, "create") && s.food > n * 2 + GOD.create.food * 3) return A("todo", "\u7CE7\u98DF\u5145\u8DB3\uFF0C\u53EF\u4EE5\u9020\u4EBA", `${people.label}\u3002\u9EDE\u805A\u843D\u4E2D\u5FC3\u53EF\u9020\u4EBA\uFF0C\u9084\u6709 ${room} \u500B\u7A7A\u4F4D`, { tool: "create" });
       if (s.focus.people < 3 && s.food > n * 2) return A("todo", "\u8B93\u4EBA\u53E3\u6210\u9577", `${people.label}\u3002\u60F3\u600E\u9EBC\u589E\u52A0\uFF1F`, { focus: "people" }, "people");
-      if (s.food <= n * 2 && s.focus.food < 3) return A("todo", "\u5148\u5B58\u7CE7\uFF0C\u624D\u6709\u9918\u529B\u751F\u80B2", `\u5B58\u7CE7\u8981\u8D85\u904E ${n * 2} \u4EFD\uFF0C\u73FE\u5728 ${s.food}`, { focus: "food" }, "food");
+      if (s.food <= n * 2 && s.focus.food < 3) return A("todo", "\u5148\u5B58\u7CE7\uFF0C\u624D\u6709\u9918\u529B\u751F\u80B2", `\u5B58\u7CE7\u8981\u8D85\u904E ${n * 2} \u4EFD\uFF0C\u73FE\u5728 ${Math.floor(s.food)}`, { focus: "food" }, "food");
       return A("calm", "\u4EBA\u53E3\u6210\u9577\u4E2D", people.label);
     }
     if (tech && !tech.done) return A("calm", "\u7D2F\u7A4D\u77E5\u8B58\u4E2D", tech.label, null, "know");
@@ -24373,7 +24373,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const trend = a.aim - v > 4 ? "\u4E0A\u5347\u4E2D" : a.aim - v < -4 ? "\u4E0B\u6ED1\u4E2D" : "\u5E73\u7A69";
       return `<div class="group">${bar(GROUPS[g2].name, v, v < GOV.angry ? "bad" : "")}<span>${v >= GOV.happy ? `\u652F\u6301\uFF1A${GROUPS[g2].happy}\u3002` : v < GOV.angry ? `<strong>\u4E0D\u6EFF\uFF1A${GROUPS[g2].angry}\u3002</strong>` : ""}${trend}\u3002${a.why.slice(0, 3).map((w) => `${w.name} ${w.v > 0 ? "+" : ""}${w.v}`).join("\u3001")}</span></div>`;
     }).join("")}</section>`;
-    const budget = `<section><h3>\u9810\u7B97</h3><p>\u516C\u6B3E ${s.stock.coin}\u3002\u9810\u7B97\u8207\u653F\u7B56\u6BCF\u5929${net >= 0 ? `\u652F\u51FA ${Math.round(net)}` : `\u6536\u5165 ${Math.round(-net)}`}\uFF0C\u516C\u5171\u5EFA\u7BC9\u7DAD\u6301\u8CBB ${Math.round(upkeep(s))}\uFF0C\u7A05\u6536\u7D04 ${Math.round(taxOf(s) * CFG.dayTicks / COIN.every)}\u3002${s.lack.coin ? "<strong>\u516C\u6B3E\u4ED8\u4E0D\u51FA\u4F86\uFF0C\u52A0\u6210\u6E1B\u534A\u3002</strong>" : ""}</p>${Object.keys(DEPTS).map((d2) => `<div class="dept"><div><b>${DEPTS[d2].name}</b><span>${DEPTS[d2].desc}</span></div><div class="pills">${GOV.level.map((n, i) => `<button type="button" id="dept-${d2}-${i}" data-do="budget" data-id="${d2}" data-n="${i}" aria-pressed="${G2.budget[d2] === i}">${n}</button>`).join("")}</div></div>`).join("")}<p>\u6BCF\u52A0\u4E00\u7D1A\uFF0C\u6BCF\u5929\u591A\u82B1\u7D04 ${Math.round(deptCost(s, 2))} \u9322\u5E63\uFF1B\u524A\u6E1B\u5247\u7701\u4E0B\u540C\u6A23\u7684\u9322\u3002</p></section>`;
+    const budget = `<section><h3>\u9810\u7B97</h3><p>\u516C\u6B3E ${Math.floor(s.stock.coin)}\u3002\u9810\u7B97\u8207\u653F\u7B56\u6BCF\u5929${net >= 0 ? `\u652F\u51FA ${Math.round(net)}` : `\u6536\u5165 ${Math.round(-net)}`}\uFF0C\u516C\u5171\u5EFA\u7BC9\u7DAD\u6301\u8CBB ${Math.round(upkeep(s))}\uFF0C\u7A05\u6536\u7D04 ${Math.round(taxOf(s) * CFG.dayTicks / COIN.every)}\u3002${s.lack.coin ? "<strong>\u516C\u6B3E\u4ED8\u4E0D\u51FA\u4F86\uFF0C\u52A0\u6210\u6E1B\u534A\u3002</strong>" : ""}</p>${Object.keys(DEPTS).map((d2) => `<div class="dept"><div><b>${DEPTS[d2].name}</b><span>${DEPTS[d2].desc}</span></div><div class="pills">${GOV.level.map((n, i) => `<button type="button" id="dept-${d2}-${i}" data-do="budget" data-id="${d2}" data-n="${i}" aria-pressed="${G2.budget[d2] === i}">${n}</button>`).join("")}</div></div>`).join("")}<p>\u6BCF\u52A0\u4E00\u7D1A\uFF0C\u6BCF\u5929\u591A\u82B1\u7D04 ${Math.round(deptCost(s, 2))} \u9322\u5E63\uFF1B\u524A\u6E1B\u5247\u7701\u4E0B\u540C\u6A23\u7684\u9322\u3002</p></section>`;
     const likes = (l) => gs.filter((g2) => l[g2]).map((g2) => `<em class="${l[g2] > 0 ? "good" : "bad"}">${GROUPS[g2].name}${l[g2] > 0 ? "\uFF0B" : "\uFF0D"}</em>`).join("");
     const pol = `<section><h3>\u653F\u7B56\u3000${G2.policies.length}\uFF0F${policyMax(s)}</h3><p>${rest ? `\u8B70\u6703\u4F11\u6703\u4E2D\uFF0C${rest}\u5F8C\u518D\u8B70\u3002` : "\u63D0\u6848\u8981\u904E\u534A\u8D0A\u6210\u3002\u5F37\u884C\u901A\u904E\u6703\u7559\u4E0B\u6028\u6068\u3002"}</p>${policyOpen(s).sort((a, b) => Number(G2.policies.includes(b.id)) - Number(G2.policies.includes(a.id))).map((p) => {
       const on = G2.policies.includes(p.id);
@@ -24476,7 +24476,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     <div class="pills">${[[-1, "\u4EBA\u624B\u6E1B\u534A"], [0, "\u6B63\u5E38"], [1, "\u591A\u6D3E"], [2, "\u5927\u91CF"]].map(([n, name]) => `<button type="button" data-gov="hands" data-duty="${d2}" data-n="${n}" aria-pressed="${o.hands === n}">${name}</button>`).join("")}</div></div>`;
     }).join("")}</section>
   ${e >= ZONE.from && !governed(s) ? '<section><h3>\u90FD\u5E02\u66F4\u65B0</h3><p>\u5708\u4E00\u584A\u5340\u57DF\uFF0C\u6539\u6210\u4F4F\u5B85\u3001\u5546\u696D\u3001\u5DE5\u696D\u6216\u516C\u5171\u8A2D\u65BD\uFF0C\u9130\u5C45\u4E4B\u9593\u6703\u4E92\u76F8\u5F71\u97FF\u3002</p><button type="button" id="gov-zone" class="fate" data-gov="zone">\u5708\u9078\u5340\u57DF</button></section>' : ""}
-  <section><h3>\u516C\u5171\u5EFA\u7BC9</h3><p>${e >= 1 ? `\u516C\u6B3E ${s.stock.coin} ${coinName(s)}\uFF0C\u6BCF\u5929\u7A05\u6536\u7D04 ${Math.round(tax * CFG.dayTicks / COIN.every)}\uFF0C\u7DAD\u6301\u8CBB ${Math.round(upkeep(s))}\u3002${s.lack.coin ? "<strong>\u4ED8\u4E0D\u51FA\u7DAD\u6301\u8CBB\uFF0C\u6548\u679C\u6E1B\u534A\u3002</strong>" : ""}` : ""}${left.length ? `\u9084\u7F3A\uFF1A${left.map((c) => civicName(s, c.id, e)).join("\u3001")}${e >= 2 ? `\uFF0C\u6BCF\u5EA7\u8981 ${COIN.civic[e]} \u9322\u5E63` : ""}\u3002` : "\u9019\u500B\u6642\u4EE3\u9700\u8981\u7684\u90FD\u84CB\u597D\u4E86\u3002"}</p>${civics.map((b) => {
+  <section><h3>\u516C\u5171\u5EFA\u7BC9</h3><p>${e >= 1 ? `\u516C\u6B3E ${Math.floor(s.stock.coin)} ${coinName(s)}\uFF0C\u6BCF\u5929\u7A05\u6536\u7D04 ${Math.round(tax * CFG.dayTicks / COIN.every)}\uFF0C\u7DAD\u6301\u8CBB ${Math.round(upkeep(s))}\u3002${s.lack.coin ? "<strong>\u4ED8\u4E0D\u51FA\u7DAD\u6301\u8CBB\uFF0C\u6548\u679C\u6E1B\u534A\u3002</strong>" : ""}` : ""}${left.length ? `\u9084\u7F3A\uFF1A${left.map((c) => civicName(s, c.id, e)).join("\u3001")}${e >= 2 ? `\uFF0C\u6BCF\u5EA7\u8981 ${COIN.civic[e]} \u9322\u5E63` : ""}\u3002` : "\u9019\u500B\u6642\u4EE3\u9700\u8981\u7684\u90FD\u84CB\u597D\u4E86\u3002"}</p>${civics.map((b) => {
       const c = civicInfo(b.plan.civic);
       const on = s.agents.filter((a) => a.job === b.id);
       return `<div class="gov"><div><div><b>${buildingName(b)}\u3000${b.done ? `${on.length}\uFF0F${staffMax(b)} \u4EBA` : `\u8208\u5EFA\u4E2D ${Math.floor(b.progress * 100)}%`}</b><span>${c.desc}</span></div>${b.done ? `<button type="button" data-gov="pick" data-to="job:${b.id}">\u6D3E\u4EBA</button>` : ""}</div>${on.length ? `<div class="pills">${on.map((a) => `<button type="button" data-gov="free" data-id="${a.id}" aria-label="\u8B93${a.name}\u96E2\u958B">${a.name} \u2715</button>`).join("")}</div>` : ""}</div>`;
@@ -24754,7 +24754,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const was = dayMark;
     dayMark = now;
     if (!dailyOn || s.shaping) return;
-    const sign5 = (v) => v > 0 ? `+${v}` : String(v);
+    const sign5 = (v) => (v = Math.round(v), v > 0 ? `+${v}` : String(v));
     const big = s.events.filter((e) => e.id > was.ev && (e.kind === "danger" || e.kind === "tech" || e.kind === "god")).at(-1);
     const bits = [`\u4EBA\u53E3 ${sign5(now.folk - was.folk)}`, `\u7CE7\u98DF ${sign5(now.food - was.food)}`, now.births > was.births ? `\u51FA\u751F ${now.births - was.births}` : "", now.deaths > was.deaths ? `\u901D\u53BB ${now.deaths - was.deaths}` : ""].filter(Boolean);
     const chip = (name, v, good = v >= 0) => `<em class="${v === 0 ? "" : good ? "up" : "down"}">${name} ${sign5(v)}</em>`;
@@ -24882,7 +24882,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     setText("s-food", s.food >= 1e4 ? `${(s.food / 1e3).toFixed(1)}k` : String(Math.round(s.food)));
     setText("s-meat", String(Math.round(s.meat ?? 0)));
     $("c-meat").classList.toggle("low", (s.meat ?? 0) < 1 && s.agents.some((a) => (a.protein ?? 50) < 15));
-    setText("s-wood", String(s.wood));
+    setText("s-wood", s.wood >= 1e4 ? `${(s.wood / 1e3).toFixed(1)}k` : String(Math.floor(s.wood)));
     if (s.era !== shownEra) {
       if (s.era !== "paleo") toast(`\u8D70\u9032${ERA_NAME[s.era]}`);
       shownEra = s.era;
