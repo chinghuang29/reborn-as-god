@@ -50,7 +50,7 @@ dl div{display:flex;gap:4px;flex:none}dl #s-extra{display:contents}dt{color:var(
 #card-acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
 #card-acts button{min-height:52px;padding:6px 10px;border-radius:8px;background:var(--btn);text-align:left;line-height:1.3}
 #card-acts .big{grid-column:1/-1;background:#8a5a12}#card-acts .big span{color:#f3e4c4}#card-acts button b{display:flex;justify-content:space-between;gap:6px}#card-acts i{font-style:normal;font-weight:400;color:var(--gold);font-size:13px}
-#card-acts span{display:block;font-size:13px;color:var(--dim)}#card-acts button:disabled{opacity:.42}
+#card-acts span{display:block;font-size:13px;color:var(--dim)}#card.powers #card-acts button:not(.big,.sure){display:flex;flex-direction:column;justify-content:flex-start;height:72px;padding-top:8px}#card.powers #card-acts button:not(.big,.sure)>*{width:100%}#card.powers #card-acts button:not(.big,.sure)>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#card-acts button:disabled{opacity:.42}
 #bar{display:flex;align-items:center;flex:none;height:50px;background:var(--deep);border-top:1px solid var(--line)}
 .power{width:104px;height:42px;margin-left:6px;flex:none;padding:0 10px;border-radius:8px;background:var(--prime);color:#1c1307;font-size:15px;font-weight:700;color:var(--ink);line-height:1.3;text-align:left}.power[aria-expanded=true]{outline:2px solid var(--gold)}.power span{display:block}.power b{color:var(--ink);float:right}
 .power i:not(.ri){display:block;height:5px;border-radius:3px;background:#24403a;overflow:hidden;margin-top:3px}.power u{display:block;height:100%;background:var(--gold)}
@@ -137,6 +137,7 @@ ol button{display:flex;gap:10px;width:100%;min-height:44px;align-items:center;te
 ol span{flex:none;width:66px;color:var(--dim);font-size:13px}
 .death button,.danger button{color:#fca5a5}.god button,.tech button{color:#f6cf6a}
 @media(min-width:860px){
+#speed{min-width:78px}
 aside{top:46px;left:auto;right:0;width:372px;height:auto;bottom:50px;border:0;border-left:1px solid var(--line)}
 body:not(.genesis) #stage{margin-right:372px}
 #genesis{position:absolute;right:0;top:46px;bottom:0;width:372px;max-height:none}body.genesis #stage{margin-right:372px}
@@ -148,7 +149,7 @@ h1{font-size:17px}
 .score{display:flex;align-items:baseline;gap:10px;margin:2px 0 6px}.score b{font-size:34px;line-height:1.1;color:var(--gold)}.score span{font-size:16px;font-weight:700}
 .risk{padding:8px 0;border-bottom:1px solid #24403a;line-height:1.4}.risk b,.risk span{display:block}.risk i:not(.ri){font-style:normal;float:right;color:var(--dim)}.risk i.hot{color:#fca5a5}.risk i.cool{color:#6ee7b7}.risk span{font-size:13px;color:var(--dim)}
 
-.risk .ri{float:none!important}[role=tab]{position:relative;padding:0 2px;white-space:nowrap}[role=tab].dot::after{position:absolute;top:8px;right:5px;margin:0;vertical-align:0}header button{padding:0 7px;min-width:40px}header{padding-left:8px}h1{font-size:14px}h1 span{margin-left:5px}
+.risk .ri{float:none!important}[role=tab]{position:relative;padding:0 2px;white-space:nowrap}[role=tab].dot::after{position:absolute;top:8px;right:5px;margin:0;vertical-align:0}[role=tab] .cnt{position:absolute;top:3px;right:1px;min-width:17px;height:17px;padding:0 3px;border-radius:9px;background:var(--gold);color:#1c1307;font-style:normal;font-size:12px;font-weight:700;line-height:17px;text-align:center}.subs{margin:0 0 12px;display:grid;grid-template-columns:1fr 1fr}.subs button{min-height:44px;font-weight:700}.subs em{font-style:normal;font-size:12px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:8px;background:var(--gold);color:#1c1307}.tips{padding:4px 10px;border:1px solid #d99a2b;border-radius:8px;background:rgba(217,154,43,.1)}.tips .talent:last-child{border-bottom:0}.talent .why{color:var(--ink)}body.shaping.growing #cast:not([aria-expanded=true]){animation:none}body.growing:not(.grow-open) #tab-talent{animation:nudge 1.1s ease-in-out infinite}header button{padding:0 7px;min-width:40px}header{padding-left:8px}h1{font-size:14px}h1 span{margin-left:5px}
 /* ── 統一介面：深綠底、像素金框。規範由 Gemini 定，圖示見 src/icons.ts ── */
 .ri{display:inline-block!important;flex:none!important;width:18px;height:18px;margin-right:3px;vertical-align:-4px;background:center/contain no-repeat;image-rendering:pixelated}.rq{display:inline!important;font-size:inherit!important;color:inherit!important;white-space:nowrap}.rq .ri{margin:0 0 0 2px}
 header{background:var(--deep);border-bottom:1px solid #8c6a2b;gap:5px;padding-right:8px}h1{color:var(--gold)}h1 span{color:var(--ink);font-weight:600}
@@ -462,7 +463,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
   <button type="button" class="power" id="cast" aria-expanded="false" aria-controls="card"><span><em id="cast-name">神力</em><b id="s-power"></b></span><i><u id="power"></u></i></button>
   <div role="tablist" aria-label="資訊面板">
     <button type="button" role="tab" id="tab-world" aria-controls="pane-world">聚落</button>
-    <button type="button" role="tab" id="tab-talent" aria-controls="pane-talent">神石</button>
+    <button type="button" role="tab" id="tab-talent" aria-controls="pane-talent">強化</button>
     <button type="button" role="tab" id="tab-globe" aria-controls="pane-globe">世界</button>
     <button type="button" role="tab" id="tab-agent" aria-controls="pane-agent">治理</button>
     <button type="button" role="tab" id="tab-log" aria-controls="pane-log">日誌</button>
@@ -897,6 +898,21 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     pave: 3,
     clear: 2
     // 每幾 tick 鋪幾格路、清幾格雜物
+  };
+  var FIELD = {
+    min: 7,
+    near: 9,
+    gap: 3,
+    // 離中心至少幾格；理想距離是城鎮邊緣外幾格
+    water: 6,
+    wWater: 2,
+    //    幾格內有淡水就加分
+    first: 2,
+    apart: 3,
+    //     第一片有幾個街廓後另起第二片，兩片至少隔多遠
+    camp: 3,
+    //                每座分村最多幾個街廓
+    every: 20
   };
   var ZONE = { from: 4, ring: [1, 0.5], self: 900, shortage: 0.25, max: 14, perBurn: 190, perSewage: 230, dense: 1.5 };
   var ZONES = {
@@ -1785,9 +1801,6 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       this.o = new Uint16Array(N4 * N4 * H3);
       this.cx = this.cy = Math.floor(N4 / 2) - 1;
     }
-    seed;
-    N;
-    H;
     v;
     /** 各體素的施工順序 */
     o;
@@ -1841,11 +1854,11 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       this.o[i] = this.ord * 100 + Math.min(99, z);
     }
     /** 在範圍內依判斷式填滿；keep = 不覆蓋已有的體素 */
-    fill(b, m, inside = () => true, keep2 = false) {
+    fill(b, m, inside = () => true, keep3 = false) {
       for (let z = Math.max(0, Math.floor(b[2])); z <= Math.min(this.H - 1, Math.ceil(b[5])); z++)
         for (let y = Math.max(0, Math.floor(b[1])); y <= Math.min(this.N - 1, Math.ceil(b[4])); y++)
           for (let x = Math.max(0, Math.floor(b[0])); x <= Math.min(this.N - 1, Math.ceil(b[3])); x++)
-            if (inside(x, y, z) && !(keep2 && this.get(x, y, z))) this.set(x, y, z, typeof m === "string" ? m : m(x, y, z));
+            if (inside(x, y, z) && !(keep3 && this.get(x, y, z))) this.set(x, y, z, typeof m === "string" ? m : m(x, y, z));
     }
     line(a, b, m, r = 0.5) {
       const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) * 1.6);
@@ -2387,10 +2400,10 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const ux = prey.charge.x - prey.x;
       const uy = prey.charge.y - prey.y;
       const l = Math.max(0.1, Math.hypot(ux, uy));
-      const side2 = ((a.x - prey.x) * uy - (a.y - prey.y) * ux) / l;
+      const side = ((a.x - prey.x) * uy - (a.y - prey.y) * ux) / l;
       const ahead = ((a.x - prey.x) * ux + (a.y - prey.y) * uy) / l;
-      if (Math.abs(side2) < 1.4 && ahead > -0.5) {
-        const k = side2 >= 0 ? 1 : -1;
+      if (Math.abs(side) < 1.4 && ahead > -0.5) {
+        const k = side >= 0 ? 1 : -1;
         slide(ctx, a, { x: a.x + uy / l * k * 2, y: a.y - ux / l * k * 2 }, CFG.moveSpeed * (0.9 + a.bravery * 0.9));
         return;
       }
@@ -3070,8 +3083,6 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
   var P3 = TOWN.cell;
   var H = P3 / 2;
   var isPlanned = (s) => eraIndex(s) >= TOWN.from;
-  var side = (s) => s.coast === 3 ? -1 : 1;
-  var farmRow = (main) => main ? 3 : 2;
   var chance = (s, a, b, k) => {
     let h = Math.imul(a * 374761 + b * 668265 + k * 1440662 + (s.seed & 65535) * 9824, 1274126177);
     h = Math.imul(h ^ h >>> 13, 1274126177);
@@ -3103,8 +3114,14 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const c = centre(h, i, j);
     return whole(kind) ? [c] : SUB.map(([x, y]) => ({ x: c.x + x, y: c.y + y }));
   };
-  var isFarmCell = (s, h, i, j) => (i - j) * side(s) >= farmRow(h === s.fire);
-  var inFields = (s, h, p) => (p.y - h.y) * side(s) >= farmRow(h === s.fire) * (H / 2) + 0.2;
+  var plotKey = (h) => "id" in h ? String(h.id) : "main";
+  var plotCode = (i, j) => (i + 64) * 128 + j + 64;
+  var plotCell = (code) => [Math.floor(code / 128) - 64, code % 128 - 64];
+  var isFarmCell = (s, h, i, j) => s.plots[plotKey(h)]?.includes(plotCode(i, j)) ?? false;
+  var inFields = (s, h, p) => {
+    const [i, j] = cellOf(h, p);
+    return isFarmCell(s, h, i, j);
+  };
   function lane(era, k) {
     const line = Math.abs(k) === H;
     return line ? TOWN.avenue : era >= TOWN.grid ? TOWN.street : 0;
@@ -3132,7 +3149,11 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     for (const e of [k - H, k + H]) {
       const q = Math.round(e / P3);
       const [i, j] = axis ? [o, q] : [q, o];
-      if (!isFarmCell(s, h, i, j) && Math.hypot((i + j) * H, (i - j) * H / 2) <= r) return true;
+      if (isFarmCell(s, h, i, j)) {
+        if (Math.abs(k) !== H) return false;
+        continue;
+      }
+      if (Math.hypot((i + j) * H, (i - j) * H / 2) <= r) return true;
     }
     return false;
   }
@@ -3300,26 +3321,32 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
   };
   var onField = (s, kind, big, p) => s.farms.some((f) => covers(kind, big, p, f));
   var underBuilding = (s, f) => s.shelters.some((b) => Math.abs(b.x - f.x) < 6 && Math.abs(b.y - f.y) < 4 && covers(b.kind, b.plan.big, b, f));
+  var slotsOf = (h, i, j) => [[-P3 / 2, 0], [0, 0], [-P3 / 2, P3 / 2], [0, P3 / 2]].map(([u, v]) => {
+    const a = i * P3 + u;
+    const b = j * P3 + v;
+    return { x: h.x + (a + b) / 2, y: h.y + (a - b) / 4 };
+  });
+  function slotOk(ctx, p) {
+    const s = ctx.s;
+    const mid = { x: p.x + 0.5, y: p.y + 0.5 };
+    if (![[0, 0], [1, 0], [0, 1], [1, 1]].every(([x, y]) => {
+      const t = tile(ctx, { x: p.x + x, y: p.y + y });
+      return t && !t.water && (!t.resource || t.resource === "wood" || t.resource === "berry") && !t.farm && t.fence <= 0 && t.danger <= 0.1;
+    })) return false;
+    if (underBuilding(s, p) || penAt(s, mid, 1.6) || s.pools.some((q) => dist(q, mid) < 2.2) || s.sites.some((q) => dist(q, mid) < 2.6) || s.farms.some((f) => cheb(f, p) < 2)) return false;
+    return !onLine(s, mid, 1.2) && !s.highway.some((q) => dist(q, mid) < 1.6) && !(s.marks.avoid && dist(s.marks.avoid, mid) <= MARKS.avoid.radius);
+  }
+  var marked = (s, p) => !!s.marks.build && dist(s.marks.build, p) <= MARKS.build.radius;
+  var hubs = (s) => [s.fire, ...s.camps.filter((c) => c.done)];
   function fieldSite(ctx) {
     const s = ctx.s;
     let best = null;
     let bv = -Infinity;
-    for (const h of [s.fire, ...s.camps.filter((c) => c.done)]) {
-      const hub = h === s.fire;
-      const r = (hub ? s.land : townRadius(s, h)) + 2;
-      const n = Math.ceil(r / 2);
-      for (let i = -n; i <= n; i++) for (let k = -n; k <= n; k++) {
-        const p = { x: h.x + i * 2, y: h.y + k * 2 + (i & 1) };
-        const mid = { x: p.x + 0.5, y: p.y + 0.5 };
-        if (!inFields(s, h, { x: mid.x, y: mid.y - side(s) * 0.6 }) || dist(mid, h) > r || !hub && dist(mid, s.fire) < s.land) continue;
-        if (![[0, 0], [1, 0], [0, 1], [1, 1]].every(([x, y]) => {
-          const t = tile(ctx, { x: p.x + x, y: p.y + y });
-          return t && !t.water && (!t.resource || t.resource === "wood" || t.resource === "berry") && !t.farm && t.fence <= 0 && t.danger <= 0.1;
-        })) continue;
-        if (underBuilding(s, p) || s.pools.some((q) => dist(q, mid) < 2.2)) continue;
-        if (onLine(s, mid, 1.2) || s.marks.avoid && dist(s.marks.avoid, mid) <= MARKS.avoid.radius) continue;
-        const v = -Math.abs(mid.y - h.y) * 0.12 - Math.abs(mid.x - h.x) * 0.05 + (hub ? 0.4 : 0) + (s.marks.build && dist(s.marks.build, mid) <= MARKS.build.radius ? MARK_SITE : 0);
-        if (v > bv) {
+    for (const h of hubs(s)) for (const [n, code] of (s.plots[plotKey(h)] ?? []).entries()) {
+      const [i, j] = plotCell(code);
+      for (const p of slotsOf(h, i, j)) {
+        const v = -n - (h === s.fire ? 0 : 2) - dist(p, h) * 0.05 + (marked(s, p) ? 50 : 0);
+        if (v > bv && slotOk(ctx, p)) {
           bv = v;
           best = p;
         }
@@ -3327,8 +3354,61 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     }
     return best;
   }
-  function fieldOk(s, f) {
-    return [s.fire, ...s.camps].some((h) => (h === s.fire || dist(f, s.fire) >= s.land - 1) && (f.x - h.x & 1) === 0 && (f.y - h.y - ((f.x - h.x) / 2 & 1) & 1) === 0 && inFields(s, h, { x: f.x, y: f.y + 0.5 - side(s) * 0.6 }) && dist(f, h) < (h === s.fire ? s.land : townRadius(s, h)) + 4);
+  function fresh(ctx, c) {
+    const s = ctx.s;
+    let d2 = s.pools.reduce((m, q) => q.until > 1e8 ? Math.min(m, dist(q, c)) : m, 99);
+    const inland = landOf(s)?.water;
+    if (inland === "river" || inland === "lake") eachIn(ctx, c, FIELD.water, (t, p) => {
+      if (t.water) d2 = Math.min(d2, dist(p, c));
+    });
+    return d2 > FIELD.water ? 0 : 1 - d2 / FIELD.water * 0.5;
+  }
+  function reserveField(ctx, onlyMark = false) {
+    const s = ctx.s;
+    let best = null;
+    let bv = -Infinity;
+    const homes = s.plots["main"]?.length ?? 0;
+    for (const h of hubs(s)) {
+      const hub = h === s.fire;
+      const key = plotKey(h);
+      const own = (s.plots[key] ?? []).map(plotCell);
+      if (!hub && own.length >= FIELD.camp) continue;
+      const r = townRadius(s, h);
+      const far = (hub ? s.land : r) + 1.5;
+      const want = hub ? Math.min(far, Math.max(FIELD.near, r + FIELD.gap)) : 5;
+      const gap = (i, j, q) => Math.max(Math.abs(i - q[0]), Math.abs(j - q[1]));
+      const split = hub && own.length >= FIELD.first && own.every((q) => gap(q[0], q[1], own[0]) < FIELD.apart);
+      const n = Math.ceil(far / H) + 1;
+      for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
+        if (!i || !j || j === -1 || isFarmCell(s, h, i, j)) continue;
+        const c = centre(h, i, j);
+        const d2 = dist(c, h);
+        if (d2 > far || d2 < (hub ? FIELD.min : 4) || !hub && dist(c, s.fire) < s.land + 2 || hub && s.zones[`${i},${j}`]) continue;
+        const near2 = own.reduce((m, q) => Math.min(m, gap(i, j, q)), 99);
+        const mark = marked(s, c);
+        if (onlyMark && !mark) continue;
+        let v = -Math.abs(d2 - want) * 0.25 + fresh(ctx, c) * FIELD.wWater + chance(s, i, j, 13) * 0.4 - (hub ? 0 : Math.max(0, 5 - homes)) + (mark ? 50 : 0);
+        if (own.length && !mark) v += split ? near2 >= FIELD.apart ? 0 : -9 : near2 <= 1 ? 0 : -9;
+        if (v <= bv) continue;
+        const open2 = slotsOf(h, i, j).filter((p) => slotOk(ctx, p)).length;
+        if (open2 < 2) continue;
+        v += (open2 - 4) * 0.8;
+        if (v > bv) {
+          bv = v;
+          best = { key, code: plotCode(i, j) };
+        }
+      }
+    }
+    if (!best) return false;
+    s.plots[best.key] = [...s.plots[best.key] ?? [], best.code];
+    s.groundVersion++;
+    return true;
+  }
+  function planFields(ctx) {
+    const s = ctx.s;
+    const at3 = fieldSite(ctx);
+    if (!at3) reserveField(ctx);
+    else if (s.marks.build && !marked(s, at3)) reserveField(ctx, true);
   }
   function fell(ctx, p) {
     const t = tile(ctx, p);
@@ -3381,9 +3461,9 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
   }
   function moveField(ctx) {
     const s = ctx.s;
-    const under = s.farms.find((f2) => underBuilding(s, f2));
+    const under = s.farms.find((f) => underBuilding(s, f));
     if (under) {
-      const to = fieldSite(ctx);
+      const to = fieldSite(ctx) ?? (reserveField(ctx) ? fieldSite(ctx) : null);
       if (!to) return;
       const four = (p) => [p, { x: p.x + 1, y: p.y }, { x: p.x, y: p.y + 1 }, { x: p.x + 1, y: p.y + 1 }];
       for (const q of four(under)) {
@@ -3401,28 +3481,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       under.y = to.y;
       s.groundVersion++;
       if (!s.events.some((e) => e.text.startsWith("\u7530\u88AB\u623F\u5B50\u58D3\u5230") && s.tick - e.tick < 1800)) log(ctx, "build", "\u7530\u88AB\u623F\u5B50\u58D3\u5230\u4E86\uFF0C\u65CF\u4EBA\u628A\u4F5C\u7269\u6574\u584A\u79FB\u5230\u7A7A\u5730\u4E0A\u3002", to);
-      return;
     }
-    if (s.farms.some((f2) => !f2.done)) return;
-    const f = s.farms.find((o) => !fieldOk(s, o) && (o.crop <= 0.02 || o.crop > 0.02 && o.crop < 0.3));
-    if (!f) return;
-    const at3 = fieldSite(ctx);
-    if (!at3) return;
-    const cells2 = (p) => [p, { x: p.x + 1, y: p.y }, { x: p.x, y: p.y + 1 }, { x: p.x + 1, y: p.y + 1 }];
-    for (const q of cells2(f)) {
-      const t = tile(ctx, q);
-      if (t) t.farm = false;
-    }
-    for (const q of cells2(at3)) {
-      const t = tile(ctx, q);
-      t.resource = null;
-      t.amount = 0;
-      t.farm = true;
-      t.road = false;
-    }
-    Object.assign(f, { x: at3.x, y: at3.y, done: false, progress: 0.5, crop: 0 });
-    s.groundVersion++;
-    if (!s.events.some((e) => e.text.startsWith("\u7530\u5730\u91CD\u65B0\u5283\u5206") && s.tick - e.tick < 1800)) log(ctx, "build", "\u7530\u5730\u91CD\u65B0\u5283\u5206\uFF0C\u96C6\u4E2D\u5230\u6751\u5916\u9023\u6210\u4E00\u7247\u3002", at3);
   }
 
   // src/sim/industry.ts
@@ -3514,6 +3573,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
   }
   function stepFarms(ctx) {
     const s = ctx.s;
+    if (s.tick % FIELD.every === 0 && wantFarm(ctx)) planFields(ctx);
     for (const f of s.farms) {
       if (!f.done || f.crop <= 0 || f.crop >= 1) continue;
       const wet = s.effects.some((e) => e.kind === "rain" && dist(e, f) <= GOD.rain.radius + 1);
@@ -4243,7 +4303,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const before = s.teams;
     s.teams = IDS.map((d2) => ({ duty: d2, size: folk2.reduce((m, a) => m + (a.duty === d2 ? a.n ?? 1 : 0), 0), at: at3[d2] && { x: at3[d2].x, y: at3[d2].y }, why: why[d2] }));
     const turn2 = s.teams.find((t) => (t.duty === "food" || t.duty === "build") && t.size > 1 && t.why !== "\u5F85\u547D" && before.some((b) => b.duty === t.duty && b.why !== t.why));
-    if (turn2 && before.length && s.tick > s.meetUntil && (!s.speech || s.speech.until < s.tick)) say(ctx, `${LEAD.duty[turn2.duty]} ${turn2.size} \u4EBA\uFF0C\u53BB${turn2.why.replace("\u7F3A\u7CE7\uFF0C", "")}\uFF01`);
+    if (turn2 && before.length && s.tick > s.meetUntil && (!s.speech || s.speech.until < s.tick)) say(ctx, `${LEAD.duty[turn2.duty]} ${turn2.size} \u4EBA\uFF0C${turn2.why.startsWith("\u5B58\u7CE7") ? "" : "\u53BB"}${turn2.why.replace("\u7F3A\u7CE7\uFF0C", "")}\uFF01`);
   }
   function richest(ctx, kind) {
     const s = ctx.s;
@@ -4294,14 +4354,14 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       a.call = c;
       a.thinkAt = s.tick;
     };
-    let fresh2 = 0;
+    let fresh3 = 0;
     if (foes.length) {
       const need = Math.min(Math.ceil(foes.reduce((m, f) => m + f.n, 0) * (LEAD.foeGoal[s.orders.guard.goal] ?? 1)) + 1, Math.ceil(pop2 * LEAD.foeCap)) - had.foe;
       const near2 = (a) => Math.min(...foes.map((f) => dist(f, a))) - (a.duty === "guard" ? 7 : 0) - (a.role === "guard" ? 12 : 0) - (a.blessedUntil > s.tick ? 12 : 0) - a.bravery * 5;
       const list = need > 0 ? free2().filter((a) => a.bravery >= W.fightMinBrave && (a !== chief || foes.length > 2)).sort((p, q) => near2(p) - near2(q)).slice(0, need) : [];
       for (const a of list) call(a, { kind: "foe", x: 0, y: 0 });
-      fresh2 = list.length;
-      if (fresh2 > 1 && !had.foe) say(ctx, `\u6709\u6575\u4EBA\uFF01${fresh2} \u4EBA\u8DDF\u6211\u4F86\uFF0C\u5176\u4ED6\u4EBA\u7E7C\u7E8C\u5DE5\u4F5C\uFF01`);
+      fresh3 = list.length;
+      if (fresh3 > 1 && !had.foe) say(ctx, `\u6709\u6575\u4EBA\uFF01${fresh3} \u4EBA\u8DDF\u6211\u4F86\uFF0C\u5176\u4ED6\u4EBA\u7E7C\u7E8C\u5DE5\u4F5C\uFF01`);
     }
     let spare2 = Math.max(LEAD.fireMin, Math.ceil(pop2 * LEAD.fireCap)) - had.fire;
     let sent = 0;
@@ -4478,11 +4538,11 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
   function stepGateways(ctx) {
     const s = ctx.s;
     const e = eraIndex(s);
-    if (e >= TRADE.landFrom && s.highway.length > 3 && s.farms.filter((f) => s.highway.some((p) => Math.abs(p.x - f.x - 0.5) < 1 && Math.abs(p.y - f.y - 0.5) < 1)).length) s.highway = [];
     if (e >= TRADE.landFrom && !s.highway.length) {
       const n = s.size - 1;
-      const edges = [{ x: 0, y: s.fire.y }, { x: n, y: s.fire.y }, { x: s.fire.x, y: 0 }, { x: s.fire.x, y: n }].filter((_, i) => i !== s.coast && i !== (s.coast === 3 ? 2 : 3));
-      const to = edges.sort((a, b) => dist(a, s.fire) - dist(b, s.fire))[0];
+      const edges = [{ x: 0, y: s.fire.y }, { x: n, y: s.fire.y }, { x: s.fire.x, y: 0 }, { x: s.fire.x, y: n }].filter((_, i) => i !== s.coast);
+      const fields = (q) => s.farms.filter((f) => (f.x - s.fire.x) * (q.x - s.fire.x) + (f.y - s.fire.y) * (q.y - s.fire.y) > 0.7 * dist(f, s.fire) * dist(q, s.fire)).length * 4;
+      const to = edges.sort((a, b) => dist(a, s.fire) + fields(a) - dist(b, s.fire) - fields(b))[0];
       const path = findPath(ctx, { x: s.fire.x, y: s.fire.y + 1, memory: [], bravery: 1, faction: "tribe" }, edgeNear(ctx, to, true), 1);
       if (path?.length) {
         s.highway = [{ x: s.fire.x, y: s.fire.y + 1 }, ...path];
@@ -5067,10 +5127,10 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       else m.fill([cx - 1, cy - rl, rz, cx + 1, cy + rl, rz + 1], q);
       if (ROOF2.swallow && rl > 3 && o.kind !== "pyramid") for (const s of [-1, 1]) for (let k = 0; k < 6; k++) for (const f2 of [-1, 1]) {
         const along = rl + k * 0.9;
-        const side2 = f2 * (0.6 + k * 0.35);
+        const side = f2 * (0.6 + k * 0.35);
         const z = rz + 1 + k * k * 0.22;
-        if (o.axis === "x") m.fill([cx + s * along, cy + side2, z, cx + s * along + s, cy + side2, z + 1], q);
-        else m.fill([cx + side2, cy + s * along, z, cx + side2, cy + s * along + s, z + 1], q);
+        if (o.axis === "x") m.fill([cx + s * along, cy + side, z, cx + s * along + s, cy + side, z + 1], q);
+        else m.fill([cx + side, cy + s * along, z, cx + side, cy + s * along + s, z + 1], q);
       }
     }
     for (let k = 0; k <= 4; k++) {
@@ -5184,15 +5244,15 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       }
     );
   };
-  function kanban(m, g2, r, z0, h, color, side2 = "y", at3 = 0.85) {
+  function kanban(m, g2, r, z0, h, color, side = "y", at3 = 0.85) {
     m.ord = 5;
     const ink = color === "white" || color === "gold" ? "kanbanRed" : "white";
     const w = 3;
     for (let z = 0; z < h; z++) for (let k = 0; k < w; k++) {
       const on = k === 1 && z % 4 !== 0 && z > 0 && z < h - 1 && (z % 4 === 2 || g2.p(0.7));
-      if (side2 === "y") m.set(r.x + r.w * at3 + 1, r.y + r.d + 1 + k, r.z + z0 + z, on ? ink : color);
+      if (side === "y") m.set(r.x + r.w * at3 + 1, r.y + r.d + 1 + k, r.z + z0 + z, on ? ink : color);
       else m.set(r.x + r.w + 1 + k, r.y + r.d * at3 + 1, r.z + z0 + z, on ? ink : color);
-      if (side2 === "y") m.set(r.x + r.w * at3, r.y + r.d + 1 + k, r.z + z0 + z, color);
+      if (side === "y") m.set(r.x + r.w * at3, r.y + r.d + 1 + k, r.z + z0 + z, color);
       else m.set(r.x + r.w + 1 + k, r.y + r.d * at3, r.z + z0 + z, color);
     }
   }
@@ -5768,7 +5828,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const v = Math.abs(-q * sa + (y - o.y) * ca) / o.b;
       return (u ** o.p + v ** o.p) ** (1 / o.p);
     };
-    const side2 = (x, y) => (x - o.x) * Math.cos(o.turn + o.cut) + (y - o.y) * Math.sin(o.turn + o.cut);
+    const side = (x, y) => (x - o.x) * Math.cos(o.turn + o.cut) + (y - o.y) * Math.sin(o.turn + o.cut);
     const top = (d2) => o.wall + (o.H - o.wall) * Math.max(0, 1 - d2) ** o.k;
     if (o.wall > 1) {
       m.ord = 2;
@@ -5790,7 +5850,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     }, (x, y, z) => {
       const d2 = far(x, y, z) + (o.rough ? (noise(x, y, z >> 1, m.seed) - 0.5) * o.rough + z % 5 * 8e-3 : 0);
       if (d2 > 1) return false;
-      if (o.cut !== 99 && side2(x, y) > o.b * 0.25) return false;
+      if (o.cut !== 99 && side(x, y) > o.b * 0.25) return false;
       const t = top(d2);
       if (o.hole && d2 < 0.14) return false;
       return z <= t && (o.wall <= 1 && o.cut === 99 ? z > t - 5 || d2 > 0.8 : z > t - 2.6 - (d2 > 0.8 ? 0 : 1));
@@ -6522,8 +6582,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     if (id === "firehouse") {
       pad(m, g2.i(20, 25), ground3);
       body(m, g2, era, 7, !old);
-      const side2 = g2.pick([[15, -9], [-12, 15], [15, 13], [-16, 12]]);
-      lookout(m, g2, c + side2[0], c + side2[1], g2.i(old ? 28 : 34, old ? 42 : 48), era, true);
+      const side = g2.pick([[15, -9], [-12, 15], [15, 13], [-16, 12]]);
+      lookout(m, g2, c + side[0], c + side[1], g2.i(old ? 28 : 34, old ? 42 : 48), era, true);
       m.ord = 5;
       for (let k = 0; k < g2.i(1, 3); k++) {
         const q = free(m, g2, 22, 4);
@@ -6797,9 +6857,9 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       return sq ? u <= A && v <= B && u + v <= (A + B) * 0.86 : (u / A) ** 2 + (v / B) ** 2 <= 1;
     });
     m.ord = 5;
-    const side2 = g2.p(0.5);
-    const d2 = (side2 ? ax ? R3 : L2 : ax ? L2 : R3) + (side2 ? ax ? 0 : 3 : ax ? 3 : 0);
-    m.fill(side2 ? [x - 4, y + 2, 0, x + 4, y + d2 + 3, 10] : [x + 2, y - 4, 0, x + d2 + 3, y + 4, 10], (a, b, z) => (side2 ? b - y : a - x) > d2 + 0.5 && Math.abs(side2 ? a - x : b - y) < 2.6 - z * 0.12 && z < 7 ? "dark" : z > 7 - Math.abs(side2 ? a - x : b - y) * 1.1 + 1.6 ? mat : "wood", (a, b, z) => Math.abs(side2 ? a - x : b - y) <= 4 - Math.max(0, z - 5) * 0.9);
+    const side = g2.p(0.5);
+    const d2 = (side ? ax ? R3 : L2 : ax ? L2 : R3) + (side ? ax ? 0 : 3 : ax ? 3 : 0);
+    m.fill(side ? [x - 4, y + 2, 0, x + 4, y + d2 + 3, 10] : [x + 2, y - 4, 0, x + d2 + 3, y + 4, 10], (a, b, z) => (side ? b - y : a - x) > d2 + 0.5 && Math.abs(side ? a - x : b - y) < 2.6 - z * 0.12 && z < 7 ? "dark" : z > 7 - Math.abs(side ? a - x : b - y) * 1.1 + 1.6 ? mat : "wood", (a, b, z) => Math.abs(side ? a - x : b - y) <= 4 - Math.max(0, z - 5) * 0.9);
   }
   var jar = (m, g2, x, y) => {
     m.ord = 5;
@@ -7812,15 +7872,15 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     }
     m.ord = 2;
   }
-  function opening(m, r, side2, at3, w, z0, h, frame3, arch = false) {
-    const along = side2 === "x" ? r.y + r.d * at3 : r.x + r.w * at3;
+  function opening(m, r, side, at3, w, z0, h, frame3, arch = false) {
+    const along = side === "x" ? r.y + r.d * at3 : r.x + r.w * at3;
     for (let k = -w - 1; k <= w + 1; k++) for (let z = z0 - 1; z <= z0 + h + 1; z++) {
       const q = Math.round(along + k);
-      const max = side2 === "x" ? Math.ceil(r.x + r.w + 1) : Math.ceil(r.y + r.d + 1);
+      const max = side === "x" ? Math.ceil(r.x + r.w + 1) : Math.ceil(r.y + r.d + 1);
       let f = max;
-      const solid = (d2) => inRoom(r, side2 === "x" ? d2 : q, side2 === "x" ? q : d2);
+      const solid = (d2) => inRoom(r, side === "x" ? d2 : q, side === "x" ? q : d2);
       while (f > max - r.w && !solid(f)) f--;
-      const put = (d2, mat) => m.set(side2 === "x" ? d2 : q, side2 === "x" ? q : d2, z, mat);
+      const put = (d2, mat) => m.set(side === "x" ? d2 : q, side === "x" ? q : d2, z, mat);
       const rim = Math.abs(k) > w || z > z0 + h || z < z0;
       if (rim) {
         if (frame3 && z >= r.z && !(arch && z > z0 + h && Math.abs(k) > w - 1)) put(f + (z > z0 + h ? 1 : 0), frame3);
@@ -7987,8 +8047,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const dh = Math.min(h * 0.62, g2.n(10, 14));
       m.fill([cx - a, cy - b, 0, cx + a, cy + b, dh], "dark", (x, y, z) => {
         const f = (x - cx) * dx + (y - cy) * dy;
-        const side2 = Math.abs(-(x - cx) * dy + (y - cy) * dx);
-        return f > 0 && side2 < dw * (1 - z / dh) + 0.4 && inside(x, y, z);
+        const side = Math.abs(-(x - cx) * dy + (y - cy) * dx);
+        return f > 0 && side < dw * (1 - z / dh) + 0.4 && inside(x, y, z);
       });
       m.ord = 1;
       if (form === "tepee") for (let k = 0; k < g2.i(4, 8); k++) {
@@ -8062,12 +8122,12 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         const py = r.round ? r.y + r.d / 2 + Math.sin(t) * r.d / 2 : k % 2 ? r.y + r.d * k / 7 : r.y + r.d;
         m.line([px, py, 0], [px, py, r.h], "wood", 0.9);
       }
-      const side2 = g2.p(0.5) ? "x" : "y";
+      const side = g2.p(0.5) ? "x" : "y";
       const at3 = r.round ? g2.n(0.42, 0.58) : g2.n(0.25, 0.75);
       const dh = Math.min(r.h - 3, g2.n(8, 11));
-      if (i === main || g2.p(0.5)) opening(m, r, side2, at3, g2.i(2, 3), 1, dh, "wood", g2.p(0.5));
+      if (i === main || g2.p(0.5)) opening(m, r, side, at3, g2.i(2, 3), 1, dh, "wood", g2.p(0.5));
       if (!r.round) {
-        for (const q of ["x", "y"]) if (q !== side2 && g2.p(0.6)) for (let k = 0; k < g2.i(1, 2); k++) opening(m, r, q, g2.n(0.2, 0.45) + k * 0.4, 1, r.h * 0.45, 2, "wood");
+        for (const q of ["x", "y"]) if (q !== side && g2.p(0.6)) for (let k = 0; k < g2.i(1, 2); k++) opening(m, r, q, g2.n(0.2, 0.45) + k * 0.4, 1, r.h * 0.45, 2, "wood");
       }
       const kind = r.round ? g2.pick(["cone", "cone", "dome"]) : g2.pick(r.w > r.d ? ["gableX", "gableX", "hip", "shedY"] : ["gableY", "gableY", "hip", "shedX"]);
       const rise = kind.startsWith("shed") ? g2.n(6, 11) : g2.n(11, 20) * (r.round ? 1.1 : 0.95);
@@ -8154,14 +8214,14 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         const py = X ? r.y + r.d * q : r.y + r.d;
         m.line([px, py, ztop - 2], [px + (X ? 2.4 : 0), py + (X ? 0 : 2.4), ztop - 2], "wood", 0.9);
       }
-      const side2 = g2.p(0.5) ? "x" : "y";
+      const side = g2.p(0.5) ? "x" : "y";
       if (!r.round) {
-        opening(m, r, side2, g2.n(0.3, 0.7), g2.i(2, 3), r.z + 1, Math.min(r.h - 3, g2.n(7, 10)), g2.p(0.6) ? "wood" : null, g2.p(0.5));
-        const other = side2 === "x" ? "y" : "x";
+        opening(m, r, side, g2.n(0.3, 0.7), g2.i(2, 3), r.z + 1, Math.min(r.h - 3, g2.n(7, 10)), g2.p(0.6) ? "wood" : null, g2.p(0.5));
+        const other = side === "x" ? "y" : "x";
         for (let k = 0; k < g2.i(0, 2); k++) opening(m, r, other, 0.28 + k * 0.42 + g2.n(-0.06, 0.06), g2.i(1, 2), r.z + r.h * 0.42, g2.n(2, 4), g2.p(0.6) ? "wood" : null);
         if (g2.p(0.35)) {
           const z = r.z + r.h * 0.8;
-          const X = side2 === "x";
+          const X = side === "x";
           const L2 = g2.n(5, 8);
           const c = g2.pick(["teal", "hideRed", "plaster", "thatch"]);
           const a = X ? r.y + r.d * 0.2 : r.x + r.w * 0.2;
@@ -8794,8 +8854,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const thin = g2.n(0.03, 0.12);
       const style = g2.i(0, 3);
       const col = g2.pick(["hideRed", "slate", "teal", "brick"]);
-      const side2 = g2.p(0.3);
-      m.fill([c - 10, c - 10, 0, c + 10, c + 10, h], (x, y, z) => style === 0 && Math.floor(z / 7) % 2 ? col : style === 1 && (z + Math.round(Math.atan2(y - c, x - c) * 3) + 60) % 12 < 5 ? col : style === 2 ? "stone" : "plaster", (x, y, z) => (side2 ? (Math.abs(x - c) + Math.abs(y - c)) * 0.72 : Math.hypot(x - c, y - c)) <= R3 - z * thin && (side2 ? Math.max(Math.abs(x - c), Math.abs(y - c)) <= R3 - z * thin : true));
+      const side = g2.p(0.3);
+      m.fill([c - 10, c - 10, 0, c + 10, c + 10, h], (x, y, z) => style === 0 && Math.floor(z / 7) % 2 ? col : style === 1 && (z + Math.round(Math.atan2(y - c, x - c) * 3) + 60) % 12 < 5 ? col : style === 2 ? "stone" : "plaster", (x, y, z) => (side ? (Math.abs(x - c) + Math.abs(y - c)) * 0.72 : Math.hypot(x - c, y - c)) <= R3 - z * thin && (side ? Math.max(Math.abs(x - c), Math.abs(y - c)) <= R3 - z * thin : true));
       const e = R3 - h * thin;
       const k = g2.i(5, 8);
       m.fill([c - e - 2, c - e - 2, h, c + e + 2, c + e + 2, h + 1], "stone", (x, y) => Math.hypot(x - c, y - c) < e + 2);
@@ -9810,10 +9870,10 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       return;
     }
     a.memory.push({ kind, x: p.x, y: p.y, value, tick: ctx.s.tick });
-    const keep2 = ctx.s.agents.length > 120 ? 56 : 110;
-    if (a.memory.length > keep2) {
+    const keep3 = ctx.s.agents.length > 120 ? 56 : 110;
+    if (a.memory.length > keep3) {
       a.memory.sort((m, n) => n.tick - m.tick);
-      a.memory.length = keep2;
+      a.memory.length = keep3;
     }
   }
   function dangerAt(a, p) {
@@ -10882,7 +10942,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
   // src/sim/market.ts
   var MARKET_RES = ["food", "wood", "goods", "metal", "energy"];
   var marketOpen = (s) => !!civicOf(s, "market");
-  var fresh = () => ({ p: 1, v: 0, h: [1], cost: 0 });
+  var fresh2 = () => ({ p: 1, v: 0, h: [1], cost: 0 });
   var partners = (s) => {
     const on = s.civs.filter((c) => c.route >= 1);
     return on.length ? on : s.civs.filter((c) => c.land).slice(0, 2).concat(s.civs.slice(0, 1)).slice(0, 2);
@@ -10904,9 +10964,9 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
   var lotOf = (s, r) => Math.max(10, Math.round(folk(s) * MARKET.lot[r]));
   function spare(s, r) {
     const n = folk(s);
-    const keep2 = { food: n * NEED.meal * 2.5, wood: stockGoal(s, "wood") + 40 + n * 0.5, goods: goodsNeed(s) * 3 + 10, metal: 60 + n * 0.6, energy: energyNeed(s) * 4 + 30 }[r];
+    const keep3 = { food: n * NEED.meal * 2.5, wood: stockGoal(s, "wood") + 40 + n * 0.5, goods: goodsNeed(s) * 3 + 10, metal: 60 + n * 0.6, energy: energyNeed(s) * 4 + 30 }[r];
     const bill2 = s.ascend && s.ascend.stage < 3 && r !== "wood" ? Math.max(0, (stageBill(s, s.ascend.stage)[r] ?? 0) - (s.ascend.paid[r] ?? 0)) : 0;
-    return Math.max(0, Math.floor(stockOf(s, r) - keep2 - (r === "food" ? 0 : bill2)));
+    return Math.max(0, Math.floor(stockOf(s, r) - keep3 - (r === "food" ? 0 : bill2)));
   }
   function deal(s, r, n, buy) {
     const q = quote(s, r);
@@ -10955,7 +11015,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     log(ctx, "info", `${message}\u3002`, s.fire);
     return { ok: true, message };
   }
-  var book = (s) => s.market ??= { t: Object.fromEntries(MARKET_RES.map((r) => [r, fresh()])), news: [], next: 0, gain: 0 };
+  var book = (s) => s.market ??= { t: Object.fromEntries(MARKET_RES.map((r) => [r, fresh2()])), news: [], next: 0, gain: 0 };
   function stepMarket(ctx) {
     const s = ctx.s;
     if (s.tick % MARKET.every || !marketOpen(s)) return;
@@ -11245,8 +11305,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const left = n - (a.paid[r] ?? 0);
       if (left <= 0) continue;
       need = true;
-      const keep2 = r === "food" ? folk(s) * NEED.meal * ASCEND.keep[eraIndex(s)] : r === "wood" ? 12 : r === "coin" ? Math.max(0, upkeep(s) + govCost(s)) * 1.2 : 0;
-      const k = Math.min(left, Math.ceil(n * ASCEND.share * (a.rush ? RULE.rushRate : 1)), Math.floor(stockOf(s, r) - keep2));
+      const keep3 = r === "food" ? folk(s) * NEED.meal * ASCEND.keep[eraIndex(s)] : r === "wood" ? 12 : r === "coin" ? Math.max(0, upkeep(s) + govCost(s)) * 1.2 : 0;
+      const k = Math.min(left, Math.ceil(n * ASCEND.share * (a.rush ? RULE.rushRate : 1)), Math.floor(stockOf(s, r) - keep3));
       if (k <= 0) continue;
       addRes(s, r, -k);
       a.paid[r] = (a.paid[r] ?? 0) + k;
@@ -11834,14 +11894,14 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       let m = k;
       while (L2[(m + 1) % N4].open && L2[(m + 1) % N4].dir === L2[k].dir && m - k < 6) m++;
       const n = m - k + 1;
-      const side2 = L2[(k + N4 - 1) % N4].i >= 0 ? L2[(k + N4 - 1) % N4] : L2[(m + 1) % N4];
-      if (n > 4 || side2.i < 0) continue;
+      const side = L2[(k + N4 - 1) % N4].i >= 0 ? L2[(k + N4 - 1) % N4] : L2[(m + 1) % N4];
+      if (n > 4 || side.i < 0) continue;
       const a = L2[k];
       const b = L2[m % N4];
       const mid = (q2) => ({ x: q2.x + (q2.dir === "v" ? 0 : 0.5), y: q2.y + (q2.dir === "v" ? 0.5 : q2.dir === "a" ? 0.25 : q2.dir === "b" ? -0.25 : 0) });
       const p = mid(a);
       const q = mid(b);
-      plan.gates.push({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, dir: a.dir, i: side2.i, span: n });
+      plan.gates.push({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, dir: a.dir, i: side.i, span: n });
     }
     cache = { key, plan };
     return plan;
@@ -12221,10 +12281,10 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
   function fenceRing(s) {
     const plan = wallPlan(s, s.land + LAND.fenceGap);
     if (ringCache?.plan === plan) return ringCache.ring;
-    const seen2 = /* @__PURE__ */ new Set();
+    const seen3 = /* @__PURE__ */ new Set();
     const ring2 = [];
-    for (const q of plan.pieces) if (q.i >= 0 && !q.open && !seen2.has(q.i)) {
-      seen2.add(q.i);
+    for (const q of plan.pieces) if (q.i >= 0 && !q.open && !seen3.has(q.i)) {
+      seen3.add(q.i);
       ring2.push({ x: q.i % s.size, y: Math.floor(q.i / s.size) });
     }
     ringCache = { plan, ring: ring2 };
@@ -12472,9 +12532,11 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     food: Math.max(2, GOD.create.food - Math.floor(gift(s, "create") * TALENTS.create.food))
   });
   function talentCost(s, id) {
-    const base = TALENT_COST[s.talents[id]];
+    return talentPrice(s.talents[id], Object.values(s.talents).reduce((m, v) => m + v, 0));
+  }
+  function talentPrice(level2, owned) {
+    const base = TALENT_COST[level2];
     if (!base) return null;
-    const owned = Object.values(s.talents).reduce((m, v) => m + v, 0);
     return Object.fromEntries(Object.entries(base).map(([r, n]) => [r, Math.round(n * (1 + owned * TALENT_GROWTH))]));
   }
   var godCost = (s, tool) => Math.round(GOD[tool].cost * (1 - gift(s, "mercy") * TALENTS.mercy.cut));
@@ -12667,10 +12729,10 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     }
     if (c.phase === "face") {
       if (s.tick < c.until && ours.length) return;
-      const side2 = (list) => list.reduce((m, a) => m + a.health / 100 * (0.6 + a.bravery * 0.7), 0);
-      const mine = side2(ours.filter((a) => dist(a, c) < 9)) * (s.unlocked.includes("spear") ? 2 : 1) * (1 + fx(s, "attack")) + ours.filter((a) => a.blessedUntil > s.tick).length * 3;
+      const side = (list) => list.reduce((m, a) => m + a.health / 100 * (0.6 + a.bravery * 0.7), 0);
+      const mine = side(ours.filter((a) => dist(a, c) < 9)) * (s.unlocked.includes("spear") ? 2 : 1) * (1 + fx(s, "attack")) + ours.filter((a) => a.blessedUntil > s.tick).length * 3;
       const near2 = foes.filter((r) => dist(r, c) < 9);
-      const theirs = side2(near2) * 1.5;
+      const theirs = side(near2) * 1.5;
       if (near2.length && mine > theirs * BATTLE.rout && near2.length < 7) {
         for (const r of near2) retreat(r);
         for (const a of ours) a.morale = Math.min(100, a.morale + 14);
@@ -13033,6 +13095,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       nextFeud: 0,
       shelters: [],
       farms: [],
+      plots: {},
       camps: [],
       land: LAND.start,
       era: "paleo",
@@ -13477,8 +13540,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const d2 = [q.x - b.x0, b.x1 - q.x, q.y - b.y0, b.y1 - q.y];
     const c = s.coast;
     if (c >= 0 && [b.x0 < 8, b.x1 > n - 8, b.y0 < 8, b.y1 > n - 8][c]) d2[c] = 999;
-    const side2 = d2.indexOf(Math.min(...d2));
-    const at3 = side2 === 0 ? { x: b.x0, y: q.y } : side2 === 1 ? { x: b.x1, y: q.y } : side2 === 2 ? { x: q.x, y: b.y0 } : { x: q.x, y: b.y1 };
+    const side = d2.indexOf(Math.min(...d2));
+    const at3 = side === 0 ? { x: b.x0, y: q.y } : side === 1 ? { x: b.x1, y: q.y } : side === 2 ? { x: q.x, y: b.y0 } : { x: q.x, y: b.y1 };
     for (let i = 0; i < 14 && tile(ctx, at3)?.water; i++) {
       if (c === 0) at3.x++;
       else if (c === 1) at3.x--;
@@ -13783,15 +13846,15 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
   function linkCamps(ctx) {
     const s = ctx.s;
     if (s.camps.every((c) => !c.done || c.linked)) return;
-    const seen2 = new Uint8Array(s.size * s.size);
+    const seen3 = new Uint8Array(s.size * s.size);
     const queue2 = [{ x: s.fire.x, y: s.fire.y }];
-    seen2[s.fire.y * s.size + s.fire.x] = 1;
+    seen3[s.fire.y * s.size + s.fire.x] = 1;
     for (let i = 0; i < queue2.length; i++) {
       const p = queue2[i];
       eachIn(ctx, p, 2.3, (t, q) => {
         const k = q.y * s.size + q.x;
-        if (seen2[k] || !(t.road || t.trailHeat > CFG.trailThreshold)) return;
-        seen2[k] = 1;
+        if (seen3[k] || !(t.road || t.trailHeat > CFG.trailThreshold)) return;
+        seen3[k] = 1;
         queue2.push(q);
       });
     }
@@ -14504,6 +14567,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const s = ctx.s;
     let best = to;
     let low = Infinity;
+    const camp = eraIndex(s) === 0;
     for (let dy = -7; dy <= 7; dy++) for (let dx = -7; dx <= 7; dx++) {
       const q = { x: to.x + dx, y: to.y + dy };
       const d2 = Math.hypot(dx, dy);
@@ -14514,7 +14578,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         const big = b.kind !== "hut" && b.kind !== "granary";
         if (Math.abs(b.x - q.x) < (big ? 3.4 : 2.8) && y > (big ? -2.2 : -1.6) && y < (big ? 4.8 : 3.2)) v += 2;
       }
-      if (Math.abs(s.fire.x - q.x) < 4.6 && s.fire.y - q.y > -1.6 && s.fire.y - q.y < 6.5) v += 3;
+      if (camp ? dist(s.fire, q) < 2 : Math.abs(s.fire.x - q.x) < 4.6 && s.fire.y - q.y > -1.6 && s.fire.y - q.y < 6.5) v += 3;
       if (v < low) {
         low = v;
         best = q;
@@ -14523,7 +14587,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     return best;
   }
   var SHAPE_EACH = 4;
-  var LESSONS = ["rain", "inspire", "quake"];
+  var LESSONS = ["rain", "inspire", "quake", "talent"];
+  var freeTalent = (s) => s.lesson !== void 0 && LESSONS[s.lesson] === "talent";
   function skipLesson(ctx) {
     delete ctx.s.lesson;
   }
@@ -14722,12 +14787,14 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const cost = talentCost(s, id);
     if (s.outcome === "genesis" || s.outcome === "lost") return { ok: false, message: "\u73FE\u5728\u6C92\u6709\u5B50\u6C11\u80FD\u737B\u796D" };
     if (!cost) return { ok: false, message: "\u5DF2\u7D93\u6EFF\u7D1A" };
-    if (!canPay(s, cost)) return { ok: false, message: `\u9084\u7F3A ${lacking(s, cost).map((l) => l.text).join("\u3001")}` };
-    pay(ctx, cost);
+    const free2 = freeTalent(s);
+    if (!free2 && !canPay(s, cost)) return { ok: false, message: `\u9084\u7F3A ${lacking(s, cost).map((l) => l.text).join("\u3001")}` };
+    if (free2) delete s.lesson;
+    else pay(ctx, cost);
     s.talents[id]++;
     if (id === "faith") s.godPower = Math.min(powerMax(s), s.godPower + TALENTS.faith.max);
     effect(ctx, "inspire", s.fire, 4, 50);
-    const message = `\u65CF\u4EBA\u737B\u4E0A\u796D\u54C1\uFF0C\u300C${TALENTS[id].name}\u300D\u5347\u5230 ${s.talents[id]} \u7D1A\u3002`;
+    const message = `${free2 ? "\u795E\u7684\u529B\u91CF\u8B8A\u5F37\u4E86" : "\u65CF\u4EBA\u737B\u4E0A\u796D\u54C1"}\uFF0C\u300C${TALENTS[id].name}\u300D\u5347\u5230 ${s.talents[id]} \u7D1A\u3002`;
     log(ctx, "god", message, s.fire);
     return { ok: true, message };
   }
@@ -14763,7 +14830,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const [i, j] = key.split(",").map(Number);
     const c = centre(s.fire, i, j);
     if (!i && !j) return "\u5E02\u4E2D\u5FC3\u4E0D\u80FD\u66F4\u65B0";
-    if (isFarmCell(s, s.fire, i, j)) return "\u9019\u4E00\u5074\u662F\u8FB2\u7530";
+    if (isFarmCell(s, s.fire, i, j)) return "\u9019\u584A\u5730\u7559\u7D66\u8FB2\u7530";
     if (dist(c, s.fire) > Math.max(townRadius(s, s.fire) + 3, s.land)) return "\u96E2\u57CE\u5340\u592A\u9060";
     if (c.x < 2 || c.y < 2 || c.x > s.size - 3 || c.y > s.size - 3) return "\u5728\u5730\u5716\u908A\u754C\u5916";
     const t = s.tiles[Math.round(c.y) * s.size + Math.round(c.x)];
@@ -14812,11 +14879,11 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     for (const k of blocks) next[k] = z;
     let live = 0;
     let hurt2 = 0;
-    const seen2 = new Set(blocks);
+    const seen3 = new Set(blocks);
     let n = 0;
     for (const b of s.shelters) if (b.kind === "hut" && b.done && dist(b, s.fire) < s.land + 3) {
       const k = keyOf(s, b);
-      if (seen2.has(k)) continue;
+      if (seen3.has(k)) continue;
       const d2 = liveAt(s, k, next) - liveAt(s, k);
       if (!d2) continue;
       live += d2;
@@ -16518,9 +16585,9 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       if (b.condition <= 0) collapse(ctx, b, `\u4E00\u5EA7\u8001\u820A\u7684${buildingName(b)}\u5012\u584C\u4E86\u3002`);
     }
     const hold = s.shelters.filter((b) => b.kind === "granary" && b.done).reduce((m, b) => m + CFG.granaryHold * (1 + b.plan.style * 0.3), 0);
-    const keep2 = 1 - CFG.granaryKeep * Math.min(1, hold / Math.max(1, s.food));
+    const keep3 = 1 - CFG.granaryKeep * Math.min(1, hold / Math.max(1, s.food));
     const over = Math.max(0, s.food - hold - folk(s) * 3);
-    if (s.tick % 90 === 0) s.food -= Math.floor(over * 0.02) + Math.floor(s.food * CFG.foodSpoil * 0.1 * keep2 * (has(s, "pot") ? 0.5 : 1) * cutBy(s, "spoil") * (1 - gift(s, "thrift") * TALENTS.thrift.rate) * DIFFICULTY[s.difficulty].spoil * (crisisIs(s, "drought") ? CRISIS.drought.spoil : 1) + rnd(ctx));
+    if (s.tick % 90 === 0) s.food -= Math.floor(over * 0.02) + Math.floor(s.food * CFG.foodSpoil * 0.1 * keep3 * (has(s, "pot") ? 0.5 : 1) * cutBy(s, "spoil") * (1 - gift(s, "thrift") * TALENTS.thrift.rate) * DIFFICULTY[s.difficulty].spoil * (crisisIs(s, "drought") ? CRISIS.drought.spoil : 1) + rnd(ctx));
     if (s.food < 0) s.food = 0;
     if (s.tick % 90 === 0 && (s.meat ?? 0) > 0) s.meat = Math.max(0, (s.meat ?? 0) - Math.floor((s.meat ?? 0) * CFG.foodSpoil * 0.25 * (has(s, "pot") ? 0.5 : 1) * cutBy(s, "spoil") + rnd(ctx)));
     stepWater(ctx);
@@ -16626,6 +16693,65 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     }
   }
 
+  // src/sim/strengthen.ts
+  var IDS3 = Object.keys(TALENTS);
+  var CASTING = ["mercy", "rain", "inspire", "create", "quake", "wrath", "plague"];
+  var talentUseful = (s, id) => eraIndex(s) < SHOW.from || !CASTING.includes(id);
+  function keep(s, r) {
+    const base = r === "food" ? Math.max(0, folk(s) * NEED.meal * 1.5 - (s.meat ?? 0)) : r === "wood" ? 20 : r === "coin" ? COIN.landmark[eraIndex(s)] : 0;
+    return base + ascendLeft(s, r);
+  }
+  var spareFor = (s, c, used = {}) => stockOf(s, "food") - (used.food ?? 0) - (c.food ?? 0) >= keep(s, "food") && Object.entries(c).every(([r, n]) => stockOf(s, r) - (used[r] ?? 0) - n >= keep(s, r));
+  function talentSpare(s, id) {
+    if (freeTalent(s)) return true;
+    const c = talentCost(s, id);
+    return !!c && spareFor(s, c);
+  }
+  function talentBuys(s) {
+    if (freeTalent(s)) return 1;
+    const lv = IDS3.filter((id) => talentUseful(s, id)).map((id) => s.talents[id]);
+    let owned = IDS3.reduce((m, id) => m + s.talents[id], 0);
+    const used = {};
+    let n = 0;
+    while (n < 9) {
+      const next = [...new Set(lv)].sort((a, b) => a - b).find((l) => l < TALENT_COST.length && spareFor(s, talentPrice(l, owned), used));
+      if (next === void 0) break;
+      for (const [r, v] of Object.entries(talentPrice(next, owned))) used[r] = (used[r] ?? 0) + v;
+      lv[lv.indexOf(next)] = next + 1;
+      owned++;
+      n++;
+    }
+    return n;
+  }
+  function talentTips(s) {
+    const out = [];
+    const add = (when, id, why) => {
+      if (when && out.length < 2 && talentUseful(s, id) && talentCost(s, id) && !out.some((o) => o.id === id)) out.push({ id, why });
+    };
+    const sick = s.agents.reduce((m, a) => m + (a.sickUntil > s.tick ? a.n ?? 1 : 0), 0);
+    const foes = s.raiders.filter((r) => !r.leaving).length;
+    const health = s.agents.reduce((m, a) => m + a.health, 0) / Math.max(1, s.agents.length);
+    const goals = eraConditions(s);
+    const days = foodDays(s);
+    add(sick >= 2, "purity", `${sick} \u4EBA\u67D3\u75C5\uFF0C\u5347\u4E86\u80FD\u5C11\u53D7\u9EDE\u50B7\u5BB3`);
+    add(foes > 0, "valor", `${foes} \u540D\u6575\u4EBA\u4F86\u72AF\uFF0C\u6253\u8D77\u4F86\u66F4\u6709\u52DD\u7B97`);
+    add(!foes && !!s.forecast && ["horde", "alliance", "siege"].includes(s.forecast.kind), "valor", "\u5927\u8ECD\u5C07\u81F3\uFF0C\u6253\u8D77\u4F86\u66F4\u6709\u52DD\u7B97");
+    add(days < 2, "harvest", `\u5B58\u7CE7\u53EA\u5920\u5403 ${days.toFixed(1)} \u5929\uFF0C\u98DF\u7269\u9577\u5FEB\u4E00\u9EDE`);
+    add(growth(s).stop === "home", "roof", "\u4F4F\u6240\u6EFF\u4E86\uFF0C\u4E0D\u5FC5\u84CB\u65B0\u623F\u4E5F\u80FD\u591A\u4F4F\u4EBA");
+    add(crisisIs(s, "drought"), "rain", "\u6B63\u5728\u65F1\u707D\uFF0C\u4E00\u5834\u96E8\u80FD\u6551\u66F4\u591A\u5730\u65B9");
+    add(health < 60, "vigor", `\u65CF\u4EBA\u5E73\u5747\u5065\u5EB7\u53EA\u6709 ${Math.round(health)}\uFF0C\u6062\u5FA9\u5F97\u5FEB\u4E00\u9EDE`);
+    add(hasFire(s) && s.fire.fuel < 30, "hearth", "\u67F4\u706B\u5FEB\u7528\u5B8C\u4E86\uFF0C\u80FD\u71D2\u5F97\u66F4\u4E45");
+    add(s.godPower < godCost(s, "rain") && eraIndex(s) < SHOW.from, "faith", "\u795E\u529B\u898B\u5E95\u4E86\uFF0C\u4E0A\u9650\u66F4\u9AD8\u3001\u56DE\u5FA9\u66F4\u5FEB");
+    add(s.wood < 14, "burden", "\u5EFA\u6750\u504F\u5C11\uFF0C\u6BCF\u8D9F\u591A\u642C\u4E00\u9EDE");
+    add(days > 4.5, "thrift", "\u5B58\u7CE7\u591A\uFF0C\u653E\u4E45\u4E86\u6703\u8150\u58DE");
+    add(goals.some((c) => c.kind === "know" && !c.done) && goals.every((c) => c.done || c.kind === "know"), "wisdom", "\u96E2\u4E0B\u500B\u6642\u4EE3\u53EA\u5DEE\u77E5\u8B58");
+    add(createSpec(s).people < 6 && eraIndex(s) < 2, "create", "\u4EBA\u624B\u9084\u5C11\uFF0C\u6BCF\u6B21\u591A\u9020 1 \u4EBA");
+    add(true, "burden", "\u5C11\u8DD1\u5E7E\u8D9F\uFF0C\u6BCF\u4E00\u968A\u90FD\u53D7\u76CA");
+    add(true, "swift", "\u8D70\u8DEF\u7701\u4E0B\u6642\u9593\uFF0C\u6BCF\u4E00\u968A\u90FD\u53D7\u76CA");
+    add(true, "wisdom", "\u77E5\u8B58\u7D2F\u7A4D\u5F97\u66F4\u5FEB");
+    return out;
+  }
+
   // src/sim/advice.ts
   function densest(list, r) {
     let best = null;
@@ -16645,12 +16771,12 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     if (tool === "inspire") {
       const fire = fireTarget(s);
       const sick = densest(s.agents.filter((a) => a.sickUntil > s.tick), godRadius(s, "inspire"));
-      const urgent = eraReady(s) || crisisIs(s, "cold") && !holyFire(s) || s.crisis?.kind === "blackout" || s.crisis?.kind === "schism";
-      if (urgent) out.push(fire);
+      const urgent2 = eraReady(s) || crisisIs(s, "cold") && !holyFire(s) || s.crisis?.kind === "blackout" || s.crisis?.kind === "schism";
+      if (urgent2) out.push(fire);
       if (sick) out.push({ ...sick.at, label: `\u75C5\u60A3 ${sick.n} \u4EBA`, effect: "\u6CBB\u7652\u5708\u5167\u6240\u6709\u75C5\u60A3", focus: "area" });
       const brave = [...s.agents].filter((a) => a.health > 50 && a.sickUntil <= s.tick).sort((a, b) => Number(b.action?.kind === "fight") - Number(a.action?.kind === "fight") || b.bravery - a.bravery)[0];
       if (brave) out.push({ x: brave.x, y: brave.y, label: `\u52C7\u58EB ${brave.name}`, effect: "\u4E00\u6BB5\u6642\u9593\u5167\u653B\u64CA\u529B 3 \u500D", focus: brave.id, follow: brave.id });
-      if (!urgent) out.push(fire);
+      if (!urgent2) out.push(fire);
       const crowd = densest(s.agents, godRadius(s, "inspire"));
       if (crowd) out.push({ ...crowd.at, label: `\u4EBA\u7FA4 ${crowd.n} \u4EBA`, effect: "\u63D0\u5347\u80FD\u529B\u8207\u58EB\u6C23", focus: "area" });
     } else if (tool === "rain") {
@@ -16746,8 +16872,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const fuel = l.includes("energy") && s.stock.energy < b.energy * 0.2;
       return A(fuel ? "todo" : "calm", fuel ? "\u6642\u4EE3\u5DE5\u7A0B\u7F3A\u71C3\u6599" : "\u6642\u4EE3\u5DE5\u7A0B\u7B49\u5F85\u7269\u8CC7", `\u5099\u6599 ${Math.floor(paidShare(s) * 100)}%\uFF0C\u9084\u7F3A${l.map((r) => `${RES_NAME[r]} ${b[r] - (s.ascend.paid[r] ?? 0)}`).join("\u3001")}${fuel ? "\u3002\u53EF\u4EE5\u8CB7\u71C3\u6599\u3001\u591A\u6316\u7164\uFF0C\u6216\u5230\u300C\u90FD\u5E02\u66F4\u65B0\u300D\u84CB\u706B\u529B\u767C\u96FB\u5EE0" : ""}`, fuel && trade3 ? { deal: "energy", buy: true } : null, fuel ? "energy" : void 0);
     }
-    const cheap = Object.keys(TALENTS).map((id) => talentCost(s, id)).find((c) => c && canPay(s, c) && !worksOn(s) && s.food - (c.food ?? 0) > n * 4.5 && s.wood - (c.wood ?? 0) > 20 && (!c.coin || s.stock.coin - c.coin >= COIN.landmark[eraIndex(s)]));
-    if (cheap) return A("todo", "\u7269\u8CC7\u6709\u9918\uFF0C\u53EF\u5347\u7D1A\u5929\u8CE6", `\u737B\u4E0A${costText(cheap)}\uFF0C\u5230\u5929\u8CE6\u5F37\u5316\u795E\u529B`, { talent: true });
+    const up = talentTips(s).find((q) => talentSpare(s, q.id));
+    if (up) return A("todo", `\u7269\u8CC7\u6709\u9918\uFF0C\u53EF\u4EE5\u5F37\u5316\u300C${TALENTS[up.id].name}\u300D`, `${up.why}\u3002\u737B\u4E0A${costText(talentCost(s, up.id))}`, { talent: true });
     const [tech, people, trial, craft] = ["tech", "people", "trial", "craft"].map((k) => goalOf(k));
     const peopled = !people || people.done;
     if (craft && !craft.done && !s.crafting) {
@@ -16780,8 +16906,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         const busy = s.shelters.some((b) => !b.done || b.job?.type === "raise");
         const stuck = s.shelters.some((b) => b.done ? b.job?.plan?.short : b.plan.short);
         const need = Math.max(4, Math.round((s.plan?.cost.wood ?? PLAN.units) * 0.5));
-        const up = s.era !== "paleo" && s.shelters.some((b) => b.done && b.kind === "hut" && b.plan.people < 8);
-        const why = stuck ? "\u5DE5\u5730\u7F3A\u5EFA\u6750\uFF0C\u505C\u5DE5\u4E2D" : busy ? "\u65CF\u4EBA\u6B63\u5728\u65BD\u5DE5" : s.food <= n * 0.8 ? "\u5B58\u7CE7\u592A\u5C11\uFF0C\u65CF\u4EBA\u4E0D\u6562\u64F4\u5EFA" : s.wood < need ? `\u5EFA\u6750\u4E0D\u8DB3 ${Math.floor(s.wood)}\uFF0F${need}` : up ? s.crowded ? "\u6C92\u6709\u7A7A\u5730\u4E86\uFF0C\u65CF\u4EBA\u6703\u628A\u5C0F\u5C4B\u6539\u5EFA\u6210\u5927\u5C4B" : "\u65CF\u4EBA\u6E96\u5099\u84CB\u65B0\u623F" : s.crowded ? LAND.camps[s.era] > s.camps.length ? "\u7A7A\u5730\u7528\u5B8C\u4E86\uFF0C\u53EF\u4EE5\u9EDE\u9060\u8655\u7A7A\u5730\u958B\u62D3\u5206\u6751" : "\u7A7A\u5730\u7528\u5B8C\u4E86\uFF0C\u53EF\u5347\u7D1A\u5929\u8CE6\u300C\u5EE3\u5EC8\u300D" : "\u65CF\u4EBA\u6E96\u5099\u84CB\u65B0\u623F";
+        const up2 = s.era !== "paleo" && s.shelters.some((b) => b.done && b.kind === "hut" && b.plan.people < 8);
+        const why = stuck ? "\u5DE5\u5730\u7F3A\u5EFA\u6750\uFF0C\u505C\u5DE5\u4E2D" : busy ? "\u65CF\u4EBA\u6B63\u5728\u65BD\u5DE5" : s.food <= n * 0.8 ? "\u5B58\u7CE7\u592A\u5C11\uFF0C\u65CF\u4EBA\u4E0D\u6562\u64F4\u5EFA" : s.wood < need ? `\u5EFA\u6750\u4E0D\u8DB3 ${Math.floor(s.wood)}\uFF0F${need}` : up2 ? s.crowded ? "\u6C92\u6709\u7A7A\u5730\u4E86\uFF0C\u65CF\u4EBA\u6703\u628A\u5C0F\u5C4B\u6539\u5EFA\u6210\u5927\u5C4B" : "\u65CF\u4EBA\u6E96\u5099\u84CB\u65B0\u623F" : s.crowded ? LAND.camps[s.era] > s.camps.length ? "\u7A7A\u5730\u7528\u5B8C\u4E86\uFF0C\u53EF\u4EE5\u9EDE\u9060\u8655\u7A7A\u5730\u958B\u62D3\u5206\u6751" : "\u7A7A\u5730\u7528\u5B8C\u4E86\uFF0C\u53EF\u5230\u300C\u5F37\u5316\u300D\u5347\u7D1A\u300C\u5EE3\u5EC8\u300D" : "\u65CF\u4EBA\u6E96\u5099\u84CB\u65B0\u623F";
         return A("todo", "\u4F4F\u6240\u6EFF\u4E86", `${people.label}\u3002${why}`, s.focus.build >= 3 ? null : { focus: "build" }, "homes");
       }
       if (!late && createWait(s) <= 0 && s.godPower >= godCost(s, "create") && s.food > n * 2 + GOD.create.food * 3) return A("todo", "\u7CE7\u98DF\u5145\u8DB3\uFF0C\u53EF\u4EE5\u9020\u4EBA", `${people.label}\u3002\u9EDE\u805A\u843D\u4E2D\u5FC3\u53EF\u9020\u4EBA\uFF0C\u9084\u6709 ${room} \u500B\u7A7A\u4F4D`, { tool: "create" });
@@ -16964,9 +17090,9 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const fields = s.farms.filter((f) => f.done && dist(f, spot) <= r + 1).length;
     const gain2 = burning ? "\u6F86\u7184\u5708\u5167\u7684\u706B" : s.swarm && dist(s.swarm, spot) < r + 1.5 ? "\u6253\u843D\u8757\u7FA4" : crisisIs(s, "drought") ? s.wells.some((w) => w.tier >= 0) ? "\u88DC\u5145\u9644\u8FD1\u6C34\u4E95\uFF0C\u4E26\u7E2E\u77ED\u65F1\u707D" : "\u7559\u4E0B\u6C34\u7AAA\u4F9B\u4EBA\u559D\u6C34\uFF0C\u4E26\u7E2E\u77ED\u65F1\u707D" : fields ? `${fields} \u584A\u7530\u52A0\u901F\u6210\u719F` : `\u50AC\u751F\u6F3F\u679C\uFF0C\u5708\u5167 ${bushes} \u53E2\u6062\u5FA9\u66F4\u5FEB`;
     cast("rain", dist(s.fire, spot) <= r ? `${gain2}\uFF1B\u6703\u6DCB\u5230\u4E2D\u592E\u7684\u706B` : gain2, spot, burning ? "\u964D\u96E8\u6EC5\u706B" : CAST_NAME.rain);
-    const marked = Object.keys(MARKS).filter((k) => s.marks[k] && dist(s.marks[k], at3) < 1.6);
-    for (const k of marked) free2(`\u79FB\u9664${MARKS[k].name}`, "", { do: "unmark", kind: k });
-    if (!marked.length) for (const k of Object.keys(MARKS)) free2(`${s.marks[k] ? "\u79FB\u5230\u6B64\u8655\uFF1A" : "\u8A2D\u70BA"}${MARKS[k].name}`, MARKS[k].desc, { do: "mark", kind: k, x, y });
+    const marked2 = Object.keys(MARKS).filter((k) => s.marks[k] && dist(s.marks[k], at3) < 1.6);
+    for (const k of marked2) free2(`\u79FB\u9664${MARKS[k].name}`, "", { do: "unmark", kind: k });
+    if (!marked2.length) for (const k of Object.keys(MARKS)) free2(`${s.marks[k] ? "\u79FB\u5230\u6B64\u8655\uFF1A" : "\u8A2D\u70BA"}${MARKS[k].name}`, MARKS[k].desc, { do: "mark", kind: k, x, y });
     if (!hut && !farm && eraIndex(s) >= HERD.from) {
       const why = penProblem(s, at3);
       for (const k of liveHere(s)) free2(`\u5708\u990A${LIVE[k].name}`, why || `${LIVE[k].why}\u3002\u5148\u727D\u4F86\u4E00\u5C0D\uFF0C\u5403\u98FD\u4E86\u6703\u81EA\u5DF1\u751F`, { do: "pen", kind: k, x, y }, !why && canPay(s, HERD.cost), costText(HERD.cost));
@@ -17033,15 +17159,18 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     return out(at3, danger ? "\u7378\u7A74" : t.road ? "\u9053\u8DEF" : t.trailHeat > CFG.trailThreshold ? "\u8E0F\u75D5" : "\u8349\u5730", danger ? `\u6709${lookOf(s, "wolf").name}\u51FA\u6C92\u3002` : t.trailHeat > CFG.trailThreshold ? "\u773E\u4EBA\u8E29\u51FA\u7684\u8DEF\uFF0C\u8D70\u8D77\u4F86\u8F03\u5FEB\u3002" : "\u7A7A\u5730\u3002", r);
   }
   var POWERS = [
-    { tool: "rain", name: "\u7518\u9716", use: "\u50AC\u751F\u6F3F\u679C\u8207\u6A39\u6797\u3001\u8B93\u63A1\u5149\u7684\u5730\u56DE\u6625\u3001\u6ECB\u6F64\u8FB2\u7530\u3001\u6EC5\u706B\u3001\u89E3\u65F1" },
-    { tool: "inspire", name: "\u5929\u555F", use: "\u6CBB\u75C5\u3001\u6FC0\u52F5\u65CF\u4EBA\uFF1B\u9EDE\u7926\u5834\u627E\u5230\u5BCC\u7926\uFF0C\u9EDE\u805A\u843D\u4E2D\u5FC3\u53EF\u62B5\u79A6\u5BD2\u6F6E" },
-    { tool: "create", name: "\u9020\u4EBA", use: "\u634F\u51FA\u65B0\u65CF\u4EBA\uFF0C\u9700\u8981\u7A7A\u4F4F\u6240\u8207\u7CE7\u98DF\uFF0C\u6BCF 5 \u5929\u4E00\u6B21" },
-    { tool: "quake", name: "\u5730\u9707", use: "\u9707\u6563\u63A0\u596A\u8005\u8207\u7378\u7FA4\uFF1B\u9EDE\u7A7A\u66E0\u7684\u8352\u5730\u6703\u88C2\u51FA\u7926\u8108\uFF0C\u4F46\u6703\u640D\u58DE\u623F\u5C4B" },
-    { tool: "plague", name: "\u75AB\u75C5", use: "\u524A\u5F31\u6575\u4EBA\uFF0C\u4E5F\u6703\u50B3\u7D66\u65CF\u4EBA" },
-    { tool: "wrath", name: "\u547C\u98A8\u559A\u96E8", use: "\u70CF\u96F2\u58D3\u9802\u3001\u51B7\u96E8\u843D\u96F7\uFF1A\u9A45\u6563\u66B4\u52D5\u3001\u58D3\u4E0B\u4EBA\u5FC3\u6D6E\u52D5\u3001\u6F86\u7184\u5927\u706B\u3001\u6253\u6563\u6575\u8ECD\u3002\u6DCB\u5230\u7684\u65CF\u4EBA\u6703\u53D7\u5BD2\u5BB3\u6015\uFF0C\u4F46\u4E4B\u5F8C\u5E7E\u5929\u66F4\u8CE3\u529B\uFF1B\u6253\u5728\u81EA\u5DF1\u4EBA\u8EAB\u4E0A\u6703\u8B93\u4F60\u8B8A\u5F97\u6B98\u5FCD" }
+    { tool: "rain", name: "\u7518\u9716", brief: "\u9577\u6F3F\u679C\u3001\u52A9\u8FB2\u7530\u3001\u6EC5\u706B\u89E3\u65F1", use: "\u50AC\u751F\u6F3F\u679C\u8207\u6A39\u6797\u3001\u8B93\u63A1\u5149\u7684\u5730\u56DE\u6625\u3001\u6ECB\u6F64\u8FB2\u7530\u3001\u6EC5\u706B\u3001\u89E3\u65F1" },
+    { tool: "inspire", name: "\u5929\u555F", brief: "\u6CBB\u75C5\u3001\u6FC0\u52F5\u3001\u627E\u5BCC\u7926", use: "\u6CBB\u75C5\u3001\u6FC0\u52F5\u65CF\u4EBA\uFF1B\u9EDE\u7926\u5834\u627E\u5230\u5BCC\u7926\uFF0C\u9EDE\u805A\u843D\u4E2D\u5FC3\u53EF\u62B5\u79A6\u5BD2\u6F6E" },
+    { tool: "create", name: "\u9020\u4EBA", brief: "\u634F\u51FA\u65B0\u65CF\u4EBA\uFF0C5 \u5929\u4E00\u6B21", use: "\u634F\u51FA\u65B0\u65CF\u4EBA\uFF0C\u9700\u8981\u7A7A\u4F4F\u6240\u8207\u7CE7\u98DF\uFF0C\u6BCF 5 \u5929\u4E00\u6B21" },
+    { tool: "quake", name: "\u5730\u9707", brief: "\u9707\u9000\u6575\u4EBA\u3001\u88C2\u51FA\u7926\u8108", use: "\u9707\u6563\u63A0\u596A\u8005\u8207\u7378\u7FA4\uFF1B\u9EDE\u7A7A\u66E0\u7684\u8352\u5730\u6703\u88C2\u51FA\u7926\u8108\uFF0C\u4F46\u6703\u640D\u58DE\u623F\u5C4B" },
+    { tool: "plague", name: "\u75AB\u75C5", brief: "\u524A\u5F31\u6575\u4EBA\uFF0C\u4E5F\u6703\u50B3\u7D66\u65CF\u4EBA", use: "\u524A\u5F31\u6575\u4EBA\uFF0C\u4E5F\u6703\u50B3\u7D66\u65CF\u4EBA" },
+    { tool: "wrath", name: "\u547C\u98A8\u559A\u96E8", brief: "\u9A45\u6563\u66B4\u52D5\u8207\u6575\u8ECD\u3001\u6EC5\u5927\u706B", use: "\u70CF\u96F2\u58D3\u9802\u3001\u51B7\u96E8\u843D\u96F7\uFF1A\u9A45\u6563\u66B4\u52D5\u3001\u58D3\u4E0B\u4EBA\u5FC3\u6D6E\u52D5\u3001\u6F86\u7184\u5927\u706B\u3001\u6253\u6563\u6575\u8ECD\u3002\u6DCB\u5230\u7684\u65CF\u4EBA\u6703\u53D7\u5BD2\u5BB3\u6015\uFF0C\u4F46\u4E4B\u5F8C\u5E7E\u5929\u66F4\u8CE3\u529B\uFF1B\u6253\u5728\u81EA\u5DF1\u4EBA\u8EAB\u4E0A\u6703\u8B93\u4F60\u8B8A\u5F97\u6B98\u5FCD" }
   ];
   function aimAt(s, p, reach2, tool) {
     const name = CAST_NAME[tool];
+    const at3 = { x: Math.round(p.x), y: Math.round(p.y) };
+    if (tool === "create" && s.shaping && at3.x >= 0 && at3.y >= 0 && at3.x < s.size && s.tiles[at3.y * s.size + at3.x]?.water === false)
+      return { at: at3, title: name, radius: godRadius(s, tool), agent: null, info: "", acts: [{ label: name, note: `\u634F\u51FA ${Math.min(4, s.shaping)} \u4EBA\uFF0C\u9084\u8981\u9020 ${s.shaping} \u4EBA`, cost: "\u514D\u8CBB", enabled: true, command: { do: "cast", tool, ...at3 } }] };
     const see = inspect(s, p, reach2);
     const same = (a) => a.command.do === "cast" ? a.command.tool === tool : a.command.do === "storm" && tool === "inspire";
     const found2 = see.acts.filter(same);
@@ -17056,7 +17185,6 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const near2 = s.agents.filter((a) => dist(a, { x, y }) <= r).length;
     let ok = true;
     let note = near2 ? `\u5708\u5167 ${near2} \u540D\u65CF\u4EBA\u6703\u53D7\u5F71\u97FF` : "\u5708\u5167\u6C92\u6709\u65CF\u4EBA";
-    if (tool === "create" && s.shaping) return { ...base, info: "", acts: [{ label: name, note: `\u634F\u51FA ${Math.min(4, s.shaping)} \u4EBA\uFF0C\u9084\u8981\u9020 ${s.shaping} \u4EBA`, cost: "\u514D\u8CBB", enabled: true, command: { do: "cast", tool, x, y } }] };
     if (tool === "create") {
       const c = createSpec(s);
       const room = Math.min(c.people, popMax(s) - folk(s), Math.floor(s.food / c.food));
@@ -17394,7 +17522,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const o = d2;
     return !!o && o.v === 1 && typeof o.z === "string" && typeof o.at === "number" && SLOTS.includes(o.slot);
   };
-  var keep = (d2) => {
+  var keep2 = (d2) => {
     if (isDoc(d2) && d2.at > (known2.get(d2.slot)?.at ?? 0)) known2.set(d2.slot, d2);
   };
   async function pack(text) {
@@ -17412,7 +17540,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
   function initSaves(onChange) {
     for (const slot2 of SLOTS) {
       try {
-        keep(JSON.parse(localStorage.getItem(KEY + slot2) ?? "null"));
+        keep2(JSON.parse(localStorage.getItem(KEY + slot2) ?? "null"));
       } catch {
       }
     }
@@ -17432,7 +17560,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
           if (!isDoc(d2)) continue;
           const n = d2.parts ?? 1;
           const rest = Array.from({ length: n - 1 }, (_, i) => extra.find((p) => p.slot === d2.slot && p.at === d2.at && p.i === i + 1)?.z);
-          if (rest.every((z) => z !== void 0)) keep({ ...d2, z: d2.z + rest.join(""), parts: 1 });
+          if (rest.every((z) => z !== void 0)) keep2({ ...d2, z: d2.z + rest.join(""), parts: 1 });
         }
         onChange();
       } catch {
@@ -17528,7 +17656,6 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const d2 = this.noise.getChannelData(0);
       for (let i = 0; i < d2.length; i++) d2[i] = this.r() * 2 - 1;
     }
-    c;
     out;
     echo;
     noise;
@@ -17940,7 +18067,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const k = p.child ? 0.66 : woman ? g2.n(0.9, 1) : g2.n(0.99, 1.1);
     const build = g2.n(0.85, 1.2) * (p.child ? 0.95 : woman ? 0.84 : 1.06);
     const belly = g2.p(woman ? 0.08 : 0.2) ? g2.n(0.4, 1.4) : 0;
-    const leg = 8.5 * k * g2.n(0.94, 1.08);
+    const seated = p.pose === "sit" || p.pose === "eat1" || p.pose === "eat2";
+    const leg = 8.5 * k * g2.n(0.94, 1.08) * (seated ? 0.36 : 1);
     const body2 = 10 * k;
     const headR = 5.1 * (p.child ? 0.92 : 1) * g2.n(0.95, 1.06);
     const wide2 = 3.9 * build * k;
@@ -17961,7 +18089,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     m.dye("clothDark", blend(base, "#2a1c18", 0.55));
     m.dye("clothLeg", blend(era >= 9 ? "#34506e" : era >= 6 ? "#3a3436" : "#5d4632", base, g2() * 0.35));
     const sw = p.pose === "walk1" ? 3.4 : p.pose === "walk2" ? -3.4 : p.pose === "strike" ? 3.8 : p.pose === "guard" ? 2.6 : p.pose === "hurt" ? -2 : p.pose === "raise" || p.pose === "hit" ? 2.6 : p.pose.startsWith("bend") ? 1.8 : 0.6;
-    const lean = p.pose === "strike" ? 3.2 : p.pose === "hurt" ? -3.6 : p.pose === "guard" ? 1 : p.pose === "raise" ? -2.2 : p.pose === "hit" ? 5.4 : p.pose === "bend1" ? 7 : p.pose === "bend2" ? 3.4 : p.pose.startsWith("work") ? 1.6 : p.pose.startsWith("walk") ? 0.8 : 0;
+    const lean = p.pose === "cheer" ? -0.8 : p.pose === "look" || p.pose === "eat1" ? 1.4 : p.pose === "strike" ? 3.2 : p.pose === "hurt" ? -3.6 : p.pose === "guard" ? 1 : p.pose === "raise" ? -2.2 : p.pose === "hit" ? 5.4 : p.pose === "bend1" ? 7 : p.pose === "bend2" ? 3.4 : p.pose.startsWith("work") ? 1.6 : p.pose.startsWith("walk") ? 0.8 : 0;
     const shiftX = p.pose === "strike" ? 2 : p.pose === "hurt" ? -1.5 : 0;
     const at3 = (z2) => c + shiftX + lean * Math.max(0, (z2 - leg) / (body2 + headR));
     const hip = leg;
@@ -17969,7 +18097,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const bare = era <= 2 || era === 4;
     const longSkirt = woman && era >= 3 && era <= 8 && era !== 8 && !raider && p.calling !== "smith";
     for (const s of [-1, 1]) {
-      const x2 = c + shiftX * 0.4 + s * sw;
+      const x2 = seated ? c + (6.4 + s * 0.7) * k : c + shiftX * 0.4 + s * sw;
       const legMat = bare ? "skin" : longSkirt ? "clothDark" : "clothLeg";
       m.limb([c + shiftX * 0.5, c + s * wide2 * 0.55, hip], [x2, c + s * wide2 * 0.6, 1.6], 1.75 * k * build, 1.35 * k, legMat);
       const shoe = era === 0 ? "skin" : era <= 2 || era === 4 ? "hideDun" : era >= 9 ? g2.pick(["white", "cloth2"]) : "woodDark";
@@ -18112,6 +18240,27 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     if (carry) {
       arm(-1, 4, 0.4 - 1.2, -3.4);
       R3 = arm(1, 4, -1.2, -3.4);
+    } else if (p.pose === "sit") {
+      arm(-1, 3.4, -0.4, -4.6);
+      R3 = arm(1, 3.8, -0.2, -4.4);
+    } else if (p.pose === "eat1") {
+      arm(-1, 3.2, -1, -3.6);
+      R3 = arm(1, 7, 0.4, 2.6);
+    } else if (p.pose === "eat2") {
+      arm(-1, 3.2, -1, -3.6);
+      R3 = arm(1, 6, 1, -3);
+    } else if (p.pose === "talk1") {
+      arm(-1, 1, 0.6, -6);
+      R3 = arm(1, 6, 4.4, 3.4);
+    } else if (p.pose === "talk2") {
+      arm(-1, 7, 3.4, 1);
+      R3 = arm(1, 4, 3.4, -2.6);
+    } else if (p.pose === "cheer") {
+      arm(-1, 1.6, 5.2, 10.5);
+      R3 = arm(1, 1.6, 5.2, 10.5);
+    } else if (p.pose === "look") {
+      arm(-1, 0.4, 3, -4);
+      R3 = arm(1, 6.6, 1.6, 7.4);
     } else if (p.pose === "raise") {
       arm(-1, 1.6, -1.6, 6.4);
       R3 = arm(1, 0.6, -0.6, 7.6);
@@ -18326,6 +18475,10 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const tip = (L2) => [x + L2 * Math.sqrt(Math.max(0, 1 - up * up)), y, z + L2 * up];
     const metal = era <= 1 ? "stone" : era === 2 ? "bronze" : "steel";
     const L1 = g2.n(0.9, 1.15);
+    if ((p.pose === "eat1" || p.pose === "eat2") && !carry) {
+      m.ball(x + 0.8, y, z + 1.4, 1.7 * k, "hideRed");
+      m.line([x + 0.8, y, z + 2], [x + 0.8, y, z + 4.4 * k], "bone", 0.6);
+    }
     if (p.held === "club") m.limb([x, y, z], tip(9 * L1), 0.9, 2.1, "wood");
     else if (p.held === "spear") {
       const back = [x - (tip(1)[0] - x) * 8, y, Math.max(0, z - up * 8)];
@@ -18417,9 +18570,9 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const step = pose === "walk1" ? 0.22 : pose === "walk2" ? -0.22 : pose === "charge" ? 0.45 : 0;
     const z0 = leg + R3 * 0.7;
     const x0 = c - L2 * 0.3;
-    if (pose !== "dead") for (const [u, side2, ph] of [[-0.42, -1, 1], [-0.42, 1, -1], [0.42, -1, -1], [0.42, 1, 1]]) {
+    if (pose !== "dead") for (const [u, side, ph] of [[-0.42, -1, 1], [-0.42, 1, -1], [0.42, -1, -1], [0.42, 1, 1]]) {
       const x = c + u * L2 * 0.9;
-      const y = c + side2 * R3 * 0.55;
+      const y = c + side * R3 * 0.55;
       const r = big ? 3.4 : Math.max(0.9, R3 * 0.22);
       m.limb([x, y, z0 - R3 * 0.2], [x + ph * step * leg * 1.5 - (u < 0 ? 0.6 : 0), y, r * 0.6], r * 1.3, r * 0.85, big ? "fur" : "furDark");
     }
@@ -18861,8 +19014,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const ky = C2 + g2.i(-12, 0);
       const kh = g2.i(38, 58);
       const kr = g2.i(13, 18);
-      const keep2 = g2.i(0, 2);
-      if (keep2 === 0) {
+      const keep3 = g2.i(0, 2);
+      if (keep3 === 0) {
         const k = round(kx, ky, kr, 0, kh);
         walls(m, k, "stone", "stone");
         cren(k, "stone");
@@ -18881,7 +19034,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         windows(m, k, { mat: "ember", pitch: g2.i(7, 10), w: 2, h: 7, from: 18, arch: true }, 13);
         face(m, k, "plaster", (_u, z) => z === 14 || z === kh - 6);
         cren(k, "stone");
-        if (keep2 === 1) roof(m, { ...k, x: k.x + 4, y: k.y + 4, w: k.w - 8, d: k.d - 8 }, g2.pick(["hip", "gableX"]), g2.n(16, 26), 0, tile2);
+        if (keep3 === 1) roof(m, { ...k, x: k.x + 4, y: k.y + 4, w: k.w - 8, d: k.d - 8 }, g2.pick(["hip", "gableX"]), g2.n(16, 26), 0, tile2);
         for (const [x, y] of [[k.x, k.y + k.d], [k.x + k.w, k.y], [k.x + k.w, k.y + k.d], [k.x, k.y]]) if (g2.p(0.7)) tower3(x, y, g2.i(4, 6), kh + g2.i(4, 14), g2.p(0.8) ? 0 : 1);
       }
       if (g2.p(0.6)) {
@@ -19251,8 +19404,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const a0 = g2() * 6.28;
     for (let k = 0; k < n; k++) grow([c + lx * g2.n(0.4, 1), c + ly * g2.n(0.4, 1), h * g2.n(0.4, 0.62)], a0 + k / n * 6.28, g2.n(0.45, 0.75), h * 0.24, 1, 1);
     if (kind === 1 && fill2 < 0.95) return m;
-    const keep2 = Math.ceil(ends.length * Math.min(1, fill2 * 1.25));
-    ends.slice(0, keep2).forEach((e) => m.fill([e[0] - 7, e[1] - 7, e[2] - 5, e[0] + 7, e[1] + 7, e[2] + 6], "leafA", (x, y, z) => Math.hypot(x - e[0], y - e[1], (z - e[2] - 0.5) * 1.25) <= 4.6 + fill2 * 1.4 + (noise(x >> 1, y >> 1, z >> 1, seed) - 0.5) * 2.4));
+    const keep3 = Math.ceil(ends.length * Math.min(1, fill2 * 1.25));
+    ends.slice(0, keep3).forEach((e) => m.fill([e[0] - 7, e[1] - 7, e[2] - 5, e[0] + 7, e[1] + 7, e[2] + 6], "leafA", (x, y, z) => Math.hypot(x - e[0], y - e[1], (z - e[2] - 0.5) * 1.25) <= 4.6 + fill2 * 1.4 + (noise(x >> 1, y >> 1, z >> 1, seed) - 0.5) * 2.4));
     return m;
   }
   function generateBush(seed, berries) {
@@ -20468,9 +20621,6 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       this.cap = cap;
       this.per = Math.floor(1024 / w) * Math.floor(1024 / h);
     }
-    w;
-    h;
-    cap;
     pages = [];
     free = [];
     live = /* @__PURE__ */ new Map();
@@ -20488,7 +20638,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     }
   };
   var Sprites = class {
-    shelves = [new Shelf(50, 62, 1300), new Shelf(84, 92, 900), new Shelf(160, 160, 260), new Shelf(340, 340, 27)];
+    shelves = [new Shelf(50, 62, 2600), new Shelf(84, 92, 900), new Shelf(160, 160, 260), new Shelf(340, 340, 27)];
     where = /* @__PURE__ */ new Map();
     frame = 0;
     deadline = 0;
@@ -20607,7 +20757,6 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       this.canvas = canvas2;
       this.ctx = canvas2.getContext("2d");
     }
-    canvas;
     cam = { x: 36, y: 36, zoom: 24 };
     size = CFG.size;
     ctx;
@@ -20707,7 +20856,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       if (!b) return;
       const n = this.size;
       const F = 3.2;
-      const side2 = (x, y, w, h, gx, gy) => {
+      const side = (x, y, w, h, gx, gy) => {
         const g2 = c.createLinearGradient(gx ? gx > 0 ? x + w : x : 0, gy ? gy > 0 ? y + h : y : 0, gx ? gx > 0 ? x + w - F : x + F : 0, gy ? gy > 0 ? y + h - F : y + F : 0);
         g2.addColorStop(0, "rgba(13,26,24,0)");
         g2.addColorStop(0.55, "rgba(13,26,24,.82)");
@@ -20720,10 +20869,10 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const x1 = b.x1 + 0.5 - (b.x1 < n - 1 ? 1.4 : 0);
       const y0 = b.y0 - 0.5 + (b.y0 > 0 ? 1.4 : 0);
       const y1 = b.y1 + 0.5 - (b.y1 < n - 1 ? 1.4 : 0);
-      if (b.x0 > 0) side2(x0 - far, y0 - far, far, y1 - y0 + far * 2, 1, 0);
-      if (b.x1 < n - 1) side2(x1, y0 - far, far, y1 - y0 + far * 2, -1, 0);
-      if (b.y0 > 0) side2(x0 - far, y0 - far, x1 - x0 + far * 2, far, 0, 1);
-      if (b.y1 < n - 1) side2(x0 - far, y1, x1 - x0 + far * 2, far, 0, -1);
+      if (b.x0 > 0) side(x0 - far, y0 - far, far, y1 - y0 + far * 2, 1, 0);
+      if (b.x1 < n - 1) side(x1, y0 - far, far, y1 - y0 + far * 2, -1, 0);
+      if (b.y0 > 0) side(x0 - far, y0 - far, x1 - x0 + far * 2, far, 0, 1);
+      if (b.y1 < n - 1) side(x0 - far, y1, x1 - x0 + far * 2, far, 0, -1);
       const puff = (x, y, k) => {
         const r = 1.5 + hash(k, 3, 2) * 1.5;
         const ox = Math.sin(time / 5200 + k) * 0.4;
@@ -20768,13 +20917,13 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const L2 = this.land;
       const view2 = this.view = { x0: Math.max(this.cam.x - hw - 2, L2.x0 - 2), x1: Math.min(this.cam.x + hw + 2, L2.x1 + 2), y0: Math.max(this.cam.y - hh - 1.5, L2.y0 - 2), y1: Math.min(this.cam.y + hh + 3.5, L2.y1 + 3) };
       this.ground.update(s, era, 4, view2);
-      const seen2 = (p, m = 0) => p.x > view2.x0 - m && p.x < view2.x1 + m && p.y > view2.y0 - m && p.y < view2.y1 + m;
+      const seen3 = (p, m = 0) => p.x > view2.x0 - m && p.x < view2.x1 + m && p.y > view2.y0 - m && p.y < view2.y1 + m;
       c.fillStyle = "#0d1a18";
       c.fillRect(0, 0, this.w, this.h);
       c.save();
       c.translate(this.w / 2, this.h / 2);
       const quake = s.effects.find((e) => e.kind === "quake" || e.kind === "doom");
-      const heavy = s.animals.some((a) => a.species === "mammoth" && a.charge && a.windUntil <= s.tick && seen2(a));
+      const heavy = s.animals.some((a) => a.species === "mammoth" && a.charge && a.windUntil <= s.tick && seen3(a));
       if ((quake || heavy) && !v.reducedMotion) c.translate(Math.sin(v.time / 17) * (quake ? 4 : 1.6), Math.cos(v.time / 13) * (quake ? 3 : 1.2));
       c.scale(z, z);
       c.translate(-this.cam.x, -this.cam.y);
@@ -20801,7 +20950,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         for (let i = 1; i < way.length; i++) {
           const a = way[i - 1];
           const b = way[i];
-          if (!seen2(a, 1)) continue;
+          if (!seen3(a, 1)) continue;
           const dx = b.x - a.x;
           const dy = b.y - a.y;
           const L3 = Math.hypot(dx, dy) || 1;
@@ -20827,9 +20976,9 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
           c.stroke();
         }
       }
-      for (const p of s.pools) if (seen2(p, 1)) this.pool(c, p, s.tick, v.time, era);
-      for (const f of [...s.farms].sort((p, q) => p.y - q.y)) if (seen2(f, 2)) this.stamp(c, `f${f.id}`, `${f.done ? 8 : Math.floor(f.progress * 8)}:${f.crop >= 1 ? 8 : Math.ceil(f.crop * 7)}`, { x: f.x + 0.5, y: f.y + 0.5 }, () => generateField(f.id, f.done ? 1 : f.progress, f.crop >= 1 ? 1 : Math.ceil(f.crop * 7) / 7.2, era));
-      for (const d2 of s.decals) if (seen2(d2)) this.decal(c, d2, s.tick);
+      for (const p of s.pools) if (seen3(p, 1)) this.pool(c, p, s.tick, v.time, era);
+      for (const f of [...s.farms].sort((p, q) => p.y - q.y)) if (seen3(f, 2)) this.stamp(c, `f${f.id}`, `${f.done ? 8 : Math.floor(f.progress * 8)}:${f.crop >= 1 ? 8 : Math.ceil(f.crop * 7)}`, { x: f.x + 0.5, y: f.y + 0.5 }, () => generateField(f.id, f.done ? 1 : f.progress, f.crop >= 1 ? 1 : Math.ceil(f.crop * 7) / 7.2, era));
+      for (const d2 of s.decals) if (seen3(d2)) this.decal(c, d2, s.tick);
       const genesis = s.outcome === "genesis";
       const people = [...s.agents, ...s.raiders];
       const sel = people.find((a) => a.id === v.selected);
@@ -20864,9 +21013,9 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
           this.stamp(c, `t${i}${kind}${FLORA.now}`, String(stage2), { x: x + (hash(x, y, 1) - 0.5) * 0.3, y: y + 0.2 + (hash(x, y, 2) - 0.5) * 0.2 }, () => kind === "berry" ? generateBush(i + s.seed, stage2 * 2) : kind === "wood" ? generateTree(s.culture === "japan" && i * 7 % 5 ? Math.floor((i + s.seed) / 7) * 7 + 3 + (i & 3) : i + s.seed, stage2 / 3, s.culture) : generateOre(i + s.seed, kind, stage2 / 3));
         } });
       }
-      if (s.unlocked.includes("fence") && era < 7) this.rampart(c, s, era, items, seen2);
-      for (const b of s.shelters) if (seen2(b, 4)) items.push({ y: b.y + lotShift(s, b).y + 0.35, draw: () => this.building(c, b, s, v) });
-      if (!genesis && seen2(s.fire, 5)) {
+      if (s.unlocked.includes("fence") && era < 7) this.rampart(c, s, era, items, seen3);
+      for (const b of s.shelters) if (seen3(b, 4)) items.push({ y: b.y + lotShift(s, b).y + 0.35, draw: () => this.building(c, b, s, v) });
+      if (!genesis && seen3(s.fire, 5)) {
         const flat2 = era <= 1;
         items.push({ y: s.fire.y + (flat2 ? -1.1 : 0.45), draw: () => this.hub(c, s, v, era) });
         if (flat2) items.push({ y: s.fire.y + 0.3, draw: () => {
@@ -20879,36 +21028,36 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
           this.greenAt = s.tick;
           this.park = greens(s);
         }
-        for (const g2 of this.park) if (seen2(g2, 1)) items.push({ y: g2.y, draw: () => {
+        for (const g2 of this.park) if (seen3(g2, 1)) items.push({ y: g2.y, draw: () => {
           this.shade(c, g2.x, g2.y, g2.tree ? 0.32 : 0.24);
           this.stamp(c, `g${g2.id}${FLORA.now}`, "s", g2, () => g2.tree ? generateTree(g2.id + 77, 1, s.culture) : generateBush(g2.id + 77, g2.id % 2 ? 0 : 4));
         } });
       }
-      for (const k of s.camps) if (seen2(k, 2)) items.push({ y: k.y + 0.1, draw: () => this.camp(c, k, v, s.fire.fuel, era) });
-      this.arrange(people);
+      for (const k of s.camps) if (seen3(k, 2)) items.push({ y: k.y + 0.1, draw: () => this.camp(c, k, v, s.fire.fuel, era) });
+      this.arrange(people, s, s.tick + v.alpha, v.reducedMotion);
       for (const a of people) {
         const p = this.lerp(a, v.alpha);
-        if (seen2(p)) items.push({ y: p.y, draw: () => this.person(c, a, p, s, v, era) });
+        if (seen3(p)) items.push({ y: p.y, draw: () => this.person(c, a, p, s, v, era) });
       }
-      for (const q of s.pens ?? []) if (seen2(q, 3)) this.pen(c, q, items, v, era);
+      for (const q of s.pens ?? []) if (seen3(q, 3)) this.pen(c, q, items, v, era);
       for (const o of s.animals) {
         const p = this.lerp(o, v.alpha);
-        if (seen2(p, 1)) items.push({ y: p.y + 0.1, draw: () => this.beast(c, o, p, s.tick, v) });
+        if (seen3(p, 1)) items.push({ y: p.y + 0.1, draw: () => this.beast(c, o, p, s.tick, v) });
       }
       for (const w of s.wolves) {
         const p = this.lerp(w, v.alpha);
-        if (seen2(p)) items.push({ y: p.y, draw: () => this.wolf(c, w, p, s.tick, v) });
+        if (seen3(p)) items.push({ y: p.y, draw: () => this.wolf(c, w, p, s.tick, v) });
       }
-      if (s.visitor && seen2(s.visitor, 1)) {
+      if (s.visitor && seen3(s.visitor, 1)) {
         const q = s.visitor;
         items.push({ y: q.y, draw: () => this.visitor(c, q, v, era) });
       }
-      this.traffic(c, s, v, era, items, seen2);
-      if (!genesis) this.festoon(c, s, v, era, items, seen2);
-      if (!genesis) this.streets(c, s, v, era, items, seen2);
+      this.traffic(c, s, v, era, items, seen3);
+      if (!genesis) this.festoon(c, s, v, era, items, seen3);
+      if (!genesis) this.streets(c, s, v, era, items, seen3);
       const fires = burningSpots(s);
-      for (const f of fires) if (seen2(f, 1)) items.push({ y: f.y + 0.6, draw: () => this.blaze(c, f, f.hut, v) });
-      for (const e of s.effects) if (e.kind === "create" && seen2(e, 4)) items.push({ y: e.y - e.radius - 0.6, draw: () => this.beam(c, e, s.tick + v.alpha) });
+      for (const f of fires) if (seen3(f, 1)) items.push({ y: f.y + 0.6, draw: () => this.blaze(c, f, f.hut, v) });
+      for (const e of s.effects) if (e.kind === "create" && seen3(e, 4)) items.push({ y: e.y - e.radius - 0.6, draw: () => this.beam(c, e, s.tick + v.alpha) });
       items.sort((p, q) => p.y - q.y).forEach((i) => i.draw());
       for (const q of s.shots) this.shot(c, q, s.tick + v.alpha);
       for (const e of s.effects) if (!AGLOW.includes(e.kind)) this.effect(c, e, s.tick + v.alpha, v.time);
@@ -20957,11 +21106,11 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       c.translate(-this.cam.x, -this.cam.y);
       for (const e of s.effects) if (AGLOW.includes(e.kind)) this.effect(c, e, s.tick + v.alpha, v.time);
       if (!genesis) {
-        for (const q of s.nests ?? []) if (seen2(q, 2)) this.hearts(c, q, s.tick + v.alpha, v.reducedMotion ? 0 : v.time);
+        for (const q of s.nests ?? []) if (seen3(q, 2)) this.hearts(c, q, s.tick + v.alpha, v.reducedMotion ? 0 : v.time);
       }
-      for (const a of people) if (seen2(a)) this.badge(c, a, this.standing(a, v.alpha), s.tick, z, a.id === v.selected);
-      for (const b of s.shelters) if ((!b.done || b.job?.plan) && seen2(b)) this.worksite(c, b, z);
-      for (const k of s.camps) if (seen2(k)) this.label(c, { x: k.x, y: k.y + 0.9 }, k.done ? k.name : `${k.name} ${Math.round(k.progress * 100)}%`, z);
+      for (const a of people) if (seen3(a)) this.badge(c, a, this.standing(a, v.alpha), s.tick, z, a.id === v.selected);
+      for (const b of s.shelters) if ((!b.done || b.job?.plan) && seen3(b)) this.worksite(c, b, z);
+      for (const k of s.camps) if (seen3(k)) this.label(c, { x: k.x, y: k.y + 0.9 }, k.done ? k.name : `${k.name} ${Math.round(k.progress * 100)}%`, z);
       if (v.zone) this.zoning(c, s, v.zone, z);
       if (v.focus) {
         c.lineWidth = 2.5 / z;
@@ -20982,7 +21131,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         this.label(c, { x: s.fire.x, y: s.fire.y + (era >= 3 ? 2.1 : 1.5) }, this.goal, z, true);
       }
       this.chief(c, s, v, z);
-      for (const b of s.shelters) if (b.shut && seen2(b)) this.label(c, { x: b.x, y: b.y + 0.9 }, "\u505C\u64FA", Math.max(z, 13), true);
+      for (const b of s.shelters) if (b.shut && seen3(b)) this.label(c, { x: b.x, y: b.y + 0.9 }, "\u505C\u64FA", Math.max(z, 13), true);
       for (const h of s.hots ?? []) this.hot(c, h, z, v, s.tick);
       if (s.forecast?.from) {
         const f = s.forecast.from;
@@ -21159,14 +21308,60 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       if (era >= 6) return "gun";
       return era >= 3 && id % 2 ? "sword" : "spear";
     }
+    /** 沒在勞動時的舉止：聊天比手勢、坐著吃飯、遠望、伸懶腰……不再只是站著 */
+    manner(a, s, v) {
+      if (v.reducedMotion) return a.action?.kind === "rest" || a.action?.kind === "eat" ? "sit" : "stand";
+      const time = v.time + a.id * 211;
+      const flick = Math.floor(time / 420) % 2 === 0;
+      const mood = hash(a.id, Math.floor(time / 2600) % 4096, 9);
+      const talk = flick ? "talk1" : "talk2";
+      switch (a.action?.kind) {
+        case "rest":
+          return "sit";
+        case "eat":
+          return flick ? "eat1" : "eat2";
+        case "social":
+          return mood < 0.6 ? talk : mood < 0.72 ? "cheer" : "stand";
+        case "meet":
+          return a.id === s.chief ? talk : mood < 0.3 && flick ? "cheer" : "stand";
+        case "lead":
+          return mood < 0.6 ? talk : mood < 0.8 ? "look" : "stand";
+        case "omen":
+        case "flee":
+          return flick ? "cheer" : "stand";
+        default:
+          return mood < 0.35 ? "look" : mood < 0.45 ? "cheer" : "stand";
+      }
+    }
+    /** 閒著的人面向誰：聊天看著對方，集會看著領袖，吃飯休息看著火 */
+    facing(a, s) {
+      const act = a.action?.kind;
+      if (act === "social") {
+        let best = null;
+        let near2 = 3;
+        for (const o of s.agents) {
+          if (o === a) continue;
+          const d2 = dist(o, a);
+          if (d2 < near2) {
+            near2 = d2;
+            best = o;
+          }
+        }
+        return best;
+      }
+      if (act === "meet" && a.id !== s.chief) return s.agents.find((o) => o.id === s.chief) ?? s.fire;
+      if (act === "omen") return a.action.target;
+      return (act === "eat" || act === "rest") && dist(a, s.fire) < 7 ? s.fire : null;
+    }
     person(c, a, p, s, v, era) {
       const tick = s.tick;
       const raider = a.faction === "raider";
       const moving = a.px !== a.x || a.py !== a.y;
       const act = a.action?.kind;
       const idle = !a.path.length && !moving;
-      const asleep = act === "rest" && idle;
-      if (asleep && a.id !== v.selected && s.shelters.some((b) => b.id === a.homeId && b.done && dist(a, b) < 2)) return;
+      const resting2 = act === "rest" && idle;
+      const asleep = resting2 && (a.sickUntil > tick || darkAge(s) || darkness(tick) > 0.3);
+      if (resting2 && a.id !== v.selected && s.shelters.some((b) => b.id === a.homeId && b.done && dist(a, b) < 2)) return;
       if (act === "work" && idle && a.id !== v.selected && a.id !== s.chief) return;
       const off = this.spread.get(a.id);
       const x = p.x + (hash(a.id, 1) - 0.5) * 0.35 + (off?.x ?? 0);
@@ -21180,10 +21375,11 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const since = tick - a.strikeAt;
       const hit = tick - a.hurtAt;
       const beat = Math.floor((v.time + a.id * 137) / 130) % 4;
+      const gait = this.gait.get(a.id) ?? 0;
       const job = idle && act !== void 0 ? LABOUR[act] : void 0;
       const working = !!job;
       const swing2 = (v.time + a.id * 211) % 760 / 760;
-      const pose = hit >= 0 && hit < 7 ? "hurt" : since >= 0 && since < 6 ? "strike" : moving ? ["walk1", "stand", "walk2", "stand"][beat] : fighting && s.clash ? "guard" : fighting ? "guard" : job ? job.bend ? swing2 < 0.55 ? "bend1" : "bend2" : swing2 < 0.48 ? "raise" : "hit" : "stand";
+      const pose = hit >= 0 && hit < 7 ? "hurt" : since >= 0 && since < 6 ? "strike" : moving ? ["walk1", "stand", "walk2", "stand"][beat] : fighting && s.clash ? "guard" : fighting ? "guard" : job ? job.bend ? swing2 < 0.55 ? "bend1" : "bend2" : swing2 < 0.48 ? "raise" : "hit" : gait ? ["walk1", "stand", "walk2", "stand"][Math.floor((v.time + a.id * 137) / 190) % 4] : idle && !asleep && rise >= 1 ? this.manner(a, s, v) : "stand";
       const k = a.carrying?.kind;
       const held = job ? job.held === "pick" && act === "dig" && a.id % 2 ? "shovel" : job.held : k ? k === "berry" ? "basket" : k === "wood" ? "wood" : k === "grain" ? "grain" : k === "meat" ? "meat" : "stone" : fighting ? _Renderer.weapon(s, a.id, dress) : a.role === "guard" || a.soldier !== void 0 ? _Renderer.weapon(s, a.id, dress) : "none";
       const calling = raider ? "raider" : a.id === s.chief ? "elder" : a.soldier !== void 0 ? "guard" : a.role ?? "plain";
@@ -21208,21 +21404,23 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         return;
       }
       const aim = working ? this.aims.get(a.id) : void 0;
-      const flip = aim ? aim.x < x : a.face < 0;
+      const toward = idle && !aim && !gait && !fighting ? this.facing(a, s) : null;
+      const flip = aim ? aim.x < x : gait ? gait < 0 : pose === "look" ? hash(a.id, Math.floor(v.time / 1100) % 4096, 12) < 0.5 : toward && Math.abs(toward.x - x) > 0.1 ? toward.x < x : a.face < 0;
       const k1 = FOLK2[era];
       if (asleep) {
         c.save();
         c.translate(x, y);
         c.rotate(flip ? 1.4 : -1.4);
+        if (!v.reducedMotion) c.scale(1 + Math.sin(v.time / 620 + a.id) * 0.05, 1);
         this.stamp(c, `p${a.id}`, spec, { x: 0, y: 0.12 }, make, false, k1);
         c.restore();
         return;
       }
-      const bob = moving && beat % 2 ? -U * 2 : 0;
+      const bob = moving && beat % 2 ? -U * 2 : pose === "cheer" && (act === "omen" || act === "meet" || act === "flee") ? -U * 3 : pose === "guard" && !v.reducedMotion ? -U * (1 + Math.sin(v.time / 170 + a.id)) : 0;
       if ((a.n ?? 1) > 1) for (let m = Math.min(2, Math.ceil((a.n - 1) / 2)); m > 0; m--) {
         const sx = (m === 1 ? -0.3 : 0.32) * (flip ? -1 : 1);
         const hop = moving && (beat + m) % 2 ? -U * 2 : 0;
-        const still = pose === "walk1" || pose === "walk2" ? pose : "stand";
+        const still = pose === "talk1" ? "talk2" : pose === "talk2" ? "talk1" : pose === "eat1" ? "eat2" : pose === "eat2" ? "eat1" : pose === "walk1" || pose === "walk2" || pose === "sit" || pose === "cheer" ? pose : "stand";
         this.stamp(c, `p${a.id}+${m}`, `${dress}${still}`, { x: x + sx, y: y - 0.16 * m + hop }, () => generatePerson({ seed: a.id * 31 + m * 977 + (s.seed & 65535), era: dress, culture: s.culture, child: m === 2, accent, calling: "plain", pose: still, held: "none", sick: false, woman: sexOf(a) === 1 !== (m === 1) }), flip, k1);
       }
       this.stamp(c, `p${a.id}`, spec, { x, y: y + bob }, make, flip, k1);
@@ -21283,7 +21481,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       c.fillRect(q.x - 5 * U * k, y + 7 * U * k, 10 * U * k * g2, U * k);
     }
     /** 城區的裝扮隨期數增加：茁壯期有燈火，鼎盛期再掛上旗幟與燈串 */
-    festoon(c, s, v, era, items, seen2) {
+    festoon(c, s, v, era, items, seen3) {
       const ch = chapterOf(s);
       if (!ch) return;
       const n = ch === 1 ? 8 : 14;
@@ -21292,7 +21490,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         const a = i / n * 6.283 + 0.2;
         const R3 = era < 2 ? 3.4 : 5.2;
         const p = { x: s.fire.x + Math.cos(a) * R3 * (i % 2 ? 1.25 : 1), y: s.fire.y + 0.2 + Math.sin(a) * R3 * 0.62 * (i % 2 ? 1.25 : 1) };
-        if (!seen2(p, 1) || s.shelters.some((b) => Math.abs(b.x - p.x) < 1.5 && b.y - p.y > -0.6 && b.y - p.y < 1.8)) continue;
+        if (!seen3(p, 1) || s.shelters.some((b) => Math.abs(b.x - p.x) < 1.5 && b.y - p.y > -0.6 && b.y - p.y < 1.8)) continue;
         const flag2 = ch === 2 && i % 2 === 1;
         const sway = v.reducedMotion ? 0 : Math.sin(v.time / 420 + i) * 2;
         items.push({ y: p.y, draw: () => {
@@ -21314,24 +21512,24 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       }
     }
     /** 城牆：照八角形的路線畫出連續的牆段、望樓與城門。只畫已經蓋好的部分 */
-    rampart(c, s, era, items, seen2) {
+    rampart(c, s, era, items, seen3) {
       const plan = wallPlan(s, s.land + LAND.fenceGap);
       const jp = eave(s.culture);
       const hp = (i) => i < 0 ? 0 : s.tiles[i].fence;
       const full = CFG.fenceHp * (has(s, "wall") ? 2 : 1);
       for (const q of plan.pieces) {
-        if (q.open || hp(q.i) <= 0 || !seen2(q, 2)) continue;
+        if (q.open || hp(q.i) <= 0 || !seen3(q, 2)) continue;
         const worn2 = hp(q.i) < full * 0.5;
         const k = q.i % 5;
         items.push({ y: q.y + (q.dir === "v" || q.dir === "a" ? 0.45 : q.dir === "b" ? -0.05 : 0.2), draw: () => {
           this.stamp(c, `wall${q.dir}${k}${jp ? "j" : ""}`, `${era}${+worn2}`, q, () => generateWall(k * 31 + 7, era, q.dir, worn2, jp));
         } });
       }
-      for (const q of plan.towers) if (hp(q.i) > 0 && seen2(q, 3)) items.push({ y: q.y + 0.35, draw: () => {
+      for (const q of plan.towers) if (hp(q.i) > 0 && seen3(q, 3)) items.push({ y: q.y + 0.35, draw: () => {
         this.shade(c, q.x, q.y + 0.1, 0.55);
         this.stamp(c, `tower${q.i}`, `${era}`, { x: q.x, y: q.y + 0.1 }, () => generateTower(q.i + (s.seed & 1023), era, jp), false, 1.3);
       } });
-      for (const q of plan.gates) if (hp(q.i) > 0 && seen2(q, 3)) items.push({ y: q.y + 0.4, draw: () => {
+      for (const q of plan.gates) if (hp(q.i) > 0 && seen3(q, 3)) items.push({ y: q.y + 0.4, draw: () => {
         this.stamp(c, `gate${q.i}${q.dir}`, `${era}:${q.span}`, q, () => generateGate(q.i, era, q.dir, jp, q.span));
       } });
     }
@@ -21457,7 +21655,33 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     /** 幾個人做同一件事時圍成一圈，不要疊在一起；位置慢慢移過去 */
     spread = /* @__PURE__ */ new Map();
     aims = /* @__PURE__ */ new Map();
-    arrange(people) {
+    /** 閒晃：站著沒事的人在原地附近踱步。只影響畫面，不影響模擬 */
+    strolls = /* @__PURE__ */ new Map();
+    gait = /* @__PURE__ */ new Map();
+    strolledAt = 0;
+    stroll(a, s, clock) {
+      const act = a.action?.kind;
+      if (a.faction === "raider" || a.path.length || a.px !== a.x || a.py !== a.y || a.madeAt !== void 0) return null;
+      const reach2 = act === void 0 || act === "explore" || act === "lead" || act === "herd" ? 0.9 : act === "social" ? 0.4 : act === "work" && a.id === s.chief ? 0.6 : 0;
+      if (!reach2) return null;
+      const n = Math.floor(clock / (45 + hash(a.id, 31) * 35) + hash(a.id, 32));
+      const old = this.strolls.get(a.id);
+      if (old?.n === n) return old.to;
+      const an = hash(a.id, n & 4095, 33) * 6.283;
+      const r = reach2 * (0.4 + hash(a.id, n & 4095, 34) * 0.6);
+      const to = { x: Math.cos(an) * r, y: Math.sin(an) * r * 0.7 };
+      const x = a.x + to.x;
+      const y = a.y + to.y;
+      const t = s.tiles[Math.round(y) * s.size + Math.round(x)];
+      const shut = !t || t.water || t.resource || t.fence > 0 || t.burning > 0 || dist({ x, y }, s.fire) < 1.3 || s.shelters.some((b) => Math.abs(b.x - x) < 1.1 && Math.abs(b.y - y) < 1.1);
+      const go = shut ? { x: 0, y: 0 } : to;
+      this.strolls.set(a.id, { n, to: go });
+      return go;
+    }
+    arrange(people, s, clock, calm) {
+      const step = Math.max(0, Math.min(3, clock - this.strolledAt)) * 0.05;
+      this.strolledAt = clock;
+      this.gait.clear();
       const teams = /* @__PURE__ */ new Map();
       this.aims.clear();
       for (const a of people) {
@@ -21483,6 +21707,20 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       for (const a of people) {
         const to = want.get(a.id);
         const at3 = this.spread.get(a.id);
+        const walk2 = to || calm ? null : this.stroll(a, s, clock);
+        if (walk2) {
+          const g3 = at3 ?? { x: 0, y: 0 };
+          const dx = walk2.x - g3.x;
+          const dy = walk2.y - g3.y;
+          const d2 = Math.hypot(dx, dy);
+          if (d2 > 0.02 && step > 0) {
+            const q = Math.min(1, step / d2);
+            this.spread.set(a.id, { x: g3.x + dx * q, y: g3.y + dy * q });
+            this.gait.set(a.id, dx < 0 ? -1 : 1);
+          }
+          continue;
+        }
+        this.strolls.delete(a.id);
         if (!to && !at3) continue;
         const g2 = at3 ?? { x: 0, y: 0 };
         const x = g2.x + ((to?.x ?? 0) - g2.x) * 0.12;
@@ -21492,7 +21730,10 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       }
       if (this.spread.size > people.length) {
         const live = new Set(people.map((a) => a.id));
-        for (const id of this.spread.keys()) if (!live.has(id)) this.spread.delete(id);
+        for (const id of this.spread.keys()) if (!live.has(id)) {
+          this.spread.delete(id);
+          this.strolls.delete(id);
+        }
       }
     }
     standing(a, t) {
@@ -21564,16 +21805,16 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         }
       } });
       const fe = Math.min(Math.max(era, 1), 3);
-      const side2 = (dir, x, y, k) => {
+      const side = (dir, x, y, k) => {
         items.push({ y: y + (dir === "a" ? 0.45 : -0.05), draw: () => {
           this.stamp(c, `penw${dir}${k % 3}`, `${fe}`, { x: q.x + x, y: q.y + y }, () => generateWall(k % 3 * 17 + 3, fe, dir, false, false));
         } });
       };
       for (let k = 0; k < 3; k++) {
-        side2("a", k, -1.5 + 0.5 * k, k);
-        side2("b", 2 - k, 0.5 * k + 0.5, k + 3);
-        side2("a", -k - 1, 1 - 0.5 * k, k + 6);
-        side2("b", -3 + k, -0.5 * k, k + 9);
+        side("a", k, -1.5 + 0.5 * k, k);
+        side("b", 2 - k, 0.5 * k + 0.5, k + 3);
+        side("a", -k - 1, 1 - 0.5 * k, k + 6);
+        side("b", -3 + k, -0.5 * k, k + 9);
       }
       const n = Math.min(q.head, 12);
       for (let i = 0; i < n; i++) {
@@ -21803,7 +22044,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     rideAt = -1;
     netAt = -999;
     /** 街上的車：沿著街道網行駛，到路口隨意轉彎。只是畫面，不影響模擬 */
-    streets(c, s, v, era, items, seen2) {
+    streets(c, s, v, era, items, seen3) {
       const kinds = STREET[era];
       const now = s.tick + v.alpha;
       const dt = Math.max(0, Math.min(60, now - this.rideAt));
@@ -21841,9 +22082,9 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         }
         const dx = r.b.x - r.a.x;
         const dy = r.b.y - r.a.y;
-        const side2 = 0.2;
-        const p = { x: r.a.x + dx * r.k - Math.sign(dy) * side2, y: r.a.y + dy * r.k + Math.sign(dx) * side2 * 0.6 };
-        if (!seen2(p, 1.5)) continue;
+        const side = 0.2;
+        const p = { x: r.a.x + dx * r.k - Math.sign(dy) * side, y: r.a.y + dy * r.k + Math.sign(dx) * side * 0.6 };
+        if (!seen3(p, 1.5)) continue;
         const kind = kinds[r.id % kinds.length];
         items.push({ y: p.y + 0.12, draw: () => {
           this.shade(c, p.x, p.y + 0.05, era < 7 ? 0.4 : 0.48);
@@ -21851,7 +22092,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         } });
       }
     }
-    traffic(c, s, v, era, items, seen2) {
+    traffic(c, s, v, era, items, seen3) {
       const now = s.tick + v.alpha;
       const road = s.highway;
       if (road.length > 3) for (const r of s.civs) {
@@ -21866,7 +22107,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         const a = road[i];
         const b = road[i + 1];
         const p = { x: a.x + (b.x - a.x) * (f - i), y: a.y + (b.y - a.y) * (f - i) };
-        if (!seen2(p, 2)) continue;
+        if (!seen3(p, 2)) continue;
         const depot = s.shelters.some((b2) => b2.kind === "civic" && b2.done && b2.plan.civic === "station" && b2.plan.style >= 7);
         const kind = LAND_CAR[era] === "train" && !depot ? "coach" : LAND_CAR[era];
         const dx = (b.x - a.x) * (out ? 1 : -1);
@@ -21884,7 +22125,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         const along = (s.coast < 2 ? base.y : base.x) + (k < 0.5 ? 1 : -1) * Math.abs(Math.sin(k * Math.PI * 2)) * n * 0.55;
         const off = 1.5 + hash(seed, 9) * 1.2;
         const p = s.coast === 0 ? { x: off, y: along } : s.coast === 1 ? { x: n - off, y: along } : s.coast === 2 ? { x: along, y: off } : { x: along, y: n - off };
-        if (along < 1 || along > n - 1 || !seen2(p, 2)) return;
+        if (along < 1 || along > n - 1 || !seen3(p, 2)) return;
         const back = k > 0.25 && k < 0.5 || k > 0.75;
         items.push({ y: p.y, draw: () => {
           c.fillStyle = "rgba(220,238,240,.4)";
@@ -21904,7 +22145,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         const r = s.relics[k];
         const S3 = STONES[k];
         const seed = s.seed + i * 991 >>> 0;
-        if ((r.state === "clue" || r.state === "seek") && seen2(r, 3)) items.push({ y: r.y, draw: () => {
+        if ((r.state === "clue" || r.state === "seek") && seen3(r, 3)) items.push({ y: r.y, draw: () => {
           const p = 0.6 + Math.sin(v.time / 500 + i) * 0.25;
           this.halo(c, r.x, r.y - 0.3, 1.7, S3.color, p * 0.75);
           c.globalAlpha = p * 0.35;
@@ -21920,7 +22161,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
           if (r.state === "seek" && r.progress > 0) this.gauge(c, r.x, r.y + 0.75, r.progress, S3.color);
           if (r.state !== "seek" && r.progress <= 0) this.px(c, r.x - 0.1, r.y - 0.1, 5, 4, S3.color);
         } });
-        if ((r.state === "held" || r.state === "awake") && seen2(s.fire, 6)) {
+        if ((r.state === "held" || r.state === "awake") && seen3(s.fire, 6)) {
           const on = r.state === "awake";
           const all = allAwake(s);
           const a = (v.reducedMotion ? 0 : v.time / (all ? 2600 : 9e3)) + i / 6 * 6.283;
@@ -21936,7 +22177,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
           } });
         }
       });
-      for (const q of s.ruins ?? []) if (seen2(q, 4)) items.push({ y: q.y + 0.3, draw: () => {
+      for (const q of s.ruins ?? []) if (seen3(q, 4)) items.push({ y: q.y + 0.3, draw: () => {
         this.shade(c, q.x, q.y, 1.2);
         this.stamp(c, `druin${q.id % 3}`, `${Math.min(q.dug, 3)}`, { x: q.x, y: q.y + 0.3 }, () => {
           const m = generateHouse(q.id * 31 + 7 >>> 0, 7 + q.id % 3, q.id % 2 === 0, "civic", "mint", null);
@@ -21944,7 +22185,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
           return m;
         }, false, 0.9);
       } });
-      for (const q of s.scars ?? []) if (seen2(q, 2)) items.push({ y: q.y - 1.5, draw: () => {
+      for (const q of s.scars ?? []) if (seen3(q, 2)) items.push({ y: q.y - 1.5, draw: () => {
         c.strokeStyle = "rgba(150,200,255,.55)";
         c.lineWidth = 0.07;
         c.beginPath();
@@ -21952,7 +22193,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         for (let i = 1; i <= 6; i++) c.lineTo(q.x - 1.4 + i * 0.47, q.y - 0.3 + (hash(i, q.x * 7 + q.y) - 0.5) * 0.6 + i * 0.1);
         c.stroke();
       } });
-      for (const q of s.shards ?? []) if (seen2(q, 3)) items.push({ y: q.y - 1.6, draw: () => {
+      for (const q of s.shards ?? []) if (seen3(q, 3)) items.push({ y: q.y - 1.6, draw: () => {
         const k = Math.max(0, Math.min(1, 1 - (q.at - s.tick) / 900));
         c.fillStyle = `rgba(10,8,20,${0.18 + k * 0.42})`;
         c.beginPath();
@@ -21962,14 +22203,14 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         c.lineWidth = 0.05;
         c.stroke();
       } });
-      if (s.castaway && seen2(s.castaway, 3)) {
+      if (s.castaway && seen3(s.castaway, 3)) {
         const q = s.castaway;
         for (let i = 0; i < q.n; i++) items.push({ y: q.y + i * 0.2, draw: () => {
           this.shade(c, q.x + i * 0.45, q.y + i * 0.2 + 0.3, 0.24);
           this.stamp(c, `cast${q.id}${i}`, String(Math.floor(v.time / 700) % 2), { x: q.x + i * 0.45, y: q.y + i * 0.2 + 0.25 }, () => generatePerson({ seed: q.id * 7 + i, era, culture: s.culture, child: false, accent: "#8a7a6a", calling: "plain", pose: Math.floor(v.time / 700) % 2 ? "walk1" : "stand", held: "none", sick: q.sign === "cough" && i === 0 }), false, this.folk);
         } });
       }
-      if (s.ruin && seen2(s.ruin, 4)) {
+      if (s.ruin && seen3(s.ruin, 4)) {
         const q = s.ruin;
         items.push({ y: q.y + 0.3, draw: () => {
           this.shade(c, q.x, q.y, 1.6);
@@ -21980,12 +22221,12 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
           }, false, 1.1);
         } });
       }
-      this.lines(c, s, v, era, items, seen2);
-      if (s.memorial && seen2(s.memorial, 3)) {
+      this.lines(c, s, v, era, items, seen3);
+      if (s.memorial && seen3(s.memorial, 3)) {
         const q = s.memorial;
         items.push({ y: q.y + 0.05, draw: () => this.stamp(c, "memorial", "m", q, () => generateMemorial(s.seed), false, 1.5) });
       }
-      for (const w of s.wells) if (seen2(w, 2)) {
+      for (const w of s.wells) if (seen3(w, 2)) {
         const next = wellTier(era);
         const site = w.tier < next && w.progress > 0;
         const tier = site ? next : w.tier;
@@ -21995,7 +22236,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
           this.stamp(c, `well${w.id}`, `${tier}:${k}:${+(w.level < 0.15)}`, { x: w.x, y: w.y }, () => generateWell(w.id, tier, this.culture, k / 6, w.level < 0.15), false, 1.5);
         } });
       }
-      if (s.harbor && seen2(s.harbor, 2)) {
+      if (s.harbor && seen3(s.harbor, 2)) {
         const h = s.harbor;
         items.push({ y: h.y + 0.1, draw: () => this.stamp(c, "harbor", String(era), { x: h.x, y: h.y }, () => generateHouse(91, Math.max(6, era), false, "granary")) });
       }
@@ -22026,11 +22267,11 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       }
       for (const [k, t] of Object.entries(s.zones)) cell2(k, ZONES[t].color, ZONES[t].color, 0.4);
       if (q.type) {
-        const seen2 = new Set(q.blocks);
+        const seen3 = new Set(q.blocks);
         for (const b of s.shelters) if (b.kind === "hut" && b.done) {
           const k = blockAt(s, b);
-          if (seen2.has(k)) continue;
-          seen2.add(k);
+          if (seen3.has(k)) continue;
+          seen3.add(k);
           const d2 = liveAt(s, k, next) - liveAt(s, k);
           if (Math.abs(d2) >= 1) cell2(k, d2 > 0 ? "#7ad06a" : "#e0402a", d2 > 0 ? "#a9e08a" : "#ff8a6a", Math.min(0.6, 0.18 + Math.abs(d2) * 0.04));
         }
@@ -22049,17 +22290,17 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       }
     }
     /** 礦場、城邊的貨運站，以及沿線來回的車輛 */
-    lines(c, s, v, era, items, seen2) {
+    lines(c, s, v, era, items, seen3) {
       const now = s.tick + v.alpha;
       const docks = [];
       for (const q of s.sites) {
         if (q.state === "wild") continue;
         const tier = q.tier < 0 ? lineTier(era) : q.tier;
-        if (q.state === "open" && seen2(q, 3) && (q.back !== void 0 || siteLeft(q) < 0.4)) items.push({ y: q.y + 3, draw: () => {
+        if (q.state === "open" && seen3(q, 3) && (q.back !== void 0 || siteLeft(q) < 0.4)) items.push({ y: q.y + 3, draw: () => {
           if (q.back !== void 0) this.label(c, { x: q.x, y: q.y - 1.9 }, `\u4F11\u990A\u4E2D ${Math.max(1, Math.ceil((q.back - s.tick) / CFG.dayTicks))} \u5929`, this.cam.zoom);
           else this.gauge(c, q.x, q.y - 1.9, siteLeft(q), "#e2ae45");
         } });
-        if (q.state === "open" && seen2(q, 3)) items.push({ y: q.y + 0.2, draw: () => {
+        if (q.state === "open" && seen3(q, 3)) items.push({ y: q.y + 0.2, draw: () => {
           this.shade(c, q.x, q.y, 1.3);
           const p = this.stamp(c, `mine${q.id}`, String(tier), { x: q.x, y: q.y + 0.2 }, () => generateMine(q.id * 17 + (s.seed & 1023), tier, q.kind), false, 1.25);
           if (tier >= 3 && p) this.puff(c, q.x - 0.7, q.y - 1.6, v.reducedMotion ? 0 : v.time, q.id, "#6a625c", 5);
@@ -22067,7 +22308,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
         if (q.state !== "open") continue;
         const st = stationAt(s, q);
         const dock = alongLine(s, q, st);
-        if (seen2(dock, 3) && !docks.some((d2) => dist(d2, dock) < 2.4)) {
+        if (seen3(dock, 3) && !docks.some((d2) => dist(d2, dock) < 2.4)) {
           docks.push(dock);
           items.push({ y: dock.y - 0.35, draw: () => {
             this.shade(c, dock.x, dock.y - 0.4, 1);
@@ -22090,7 +22331,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
           const z = k + (out ? 1 : -1) * i * gap / len;
           if (z < 0 || z > 1) continue;
           const p = alongLine(s, q, z * st);
-          if (!seen2(p, 2)) continue;
+          if (!seen3(p, 2)) continue;
           const kind = i ? car2 : head;
           const flip = p.leg.axis === "a";
           items.push({ y: p.y + 0.22, draw: () => {
@@ -23086,15 +23327,15 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const log2 = s.mercyLog ?? [];
     const mercy = s.mercy ?? 0;
     const c = { day: day5, deeds: s.deeds ?? {}, mercy, mercyMin: Math.min(mercy, ...log2), mercyMax: Math.max(mercy, ...log2), won: s.outcome === "won", places: placesSeen() };
-    const fresh2 = ACHS.filter((a) => !u[a.id] && a.test(s, c));
-    if (fresh2.length) {
-      for (const a of fresh2) u[a.id] = Date.now();
+    const fresh3 = ACHS.filter((a) => !u[a.id] && a.test(s, c));
+    if (fresh3.length) {
+      for (const a of fresh3) u[a.id] = Date.now();
       try {
         localStorage.setItem(KEY3, JSON.stringify(u));
       } catch {
       }
     }
-    return fresh2;
+    return fresh3;
   }
 
   // src/main.ts
@@ -23157,6 +23398,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     /** 治理分頁：正在替哪個職位挑人，例如 lead、head:food、job:12 */
     pick: null,
     tab: "world",
+    /** 強化分頁裡正在看天賦還是神石 */
+    sub: "talent",
     sheet: false
   };
   for (const k of ["mood", "food", "meat", "wood", "fire"]) $(`c-${k}`).querySelector("dt").innerHTML = icon(k);
@@ -23261,6 +23504,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const best = bestAct(c);
     if (best > 0) c = { ...c, acts: [c.acts[best], ...c.acts.filter((_, i) => i !== best)] };
     ui.power = null;
+    $("card").classList.remove("powers");
     drawPower();
     ui.card = c;
     ui.selected = c.agent;
@@ -23282,7 +23526,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     if (y > limit) view.pan(0, limit - y);
   }
   function closeCard() {
-    $("card").classList.remove("trading");
+    $("card").classList.remove("trading", "powers");
     ui.fate = null;
     ui.zone = null;
     ui.power = null;
@@ -23318,6 +23562,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     $("card-more").hidden = true;
     $("card-goals").hidden = true;
     $("card-acts").innerHTML = iconize(acts);
+    $("card").classList.toggle("powers", ui.power === "menu");
     $("card").hidden = false;
     $("card").scrollTop = 0;
     $("guide").hidden = true;
@@ -23332,7 +23577,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       const S3 = STONES[k];
       const wait = s.relics[k].readyAt - s.tick;
       const gap = Math.ceil(stoneCost(s) - s.godPower);
-      return `<button type="button" id="wield-${k}" data-stone="${k}" style="box-shadow:inset 3px 0 ${S3.color}"${wait > 0 || gap > 0 ? " disabled" : ""}><b>${S3.power}<i>\u795E\u529B ${stoneCost(s)}</i></b><span>${wait > 0 ? `${S3.name}\u6062\u5FA9\u4E2D\uFF0C\u9084\u8981 ${restText(wait)}` : gap > 0 ? `\u795E\u529B\u9084\u5DEE ${gap}` : `${S3.use}\u3002${stoneEffect(s, k)}`}</span></button>`;
+      return `<button type="button" id="wield-${k}" data-stone="${k}" style="box-shadow:inset 3px 0 ${S3.color}"${wait > 0 || gap > 0 ? " disabled" : ""}><b>${S3.power}<i>\u795E\u529B ${stoneCost(s)}</i></b><span>${wait > 0 ? `${S3.name}\u6062\u5FA9\u4E2D\uFF0C\u9084\u8981 ${restText(wait)}` : gap > 0 ? `\u795E\u529B\u9084\u5DEE ${gap}` : S3.use}</span></button>`;
     }).join("");
     const late = governed(s);
     const combos = Object.keys(COMBOS).filter((k) => COMBOS[k].of.every((q) => s.relics[q].state === "awake")).map((k) => {
@@ -23344,7 +23589,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const shows = SHOWS.map((q) => `<button type="button" id="show-${q.id}" data-show="${q.id}"><b>${q.name}<i>\u514D\u8CBB</i></b><span>${q.use}</span></button>`).join("");
     powerCard(late ? "\u795E\u8E5F" : `\u795E\u529B ${Math.floor(s.godPower)}\uFF0F${Math.round(powerMax(s))}`, late ? `\u795E\u529B ${Math.floor(s.godPower)}\u3002\u57CE\u5E02\u5DF2\u7D93\u4E0D\u9760\u795E\u529B\u904B\u4F5C\uFF0C\u9019\u4E9B\u53EA\u70BA\u4E86\u8B93\u4EBA\u62AC\u982D\u770B\u3002` : "\u9078\u4E00\u7A2E\uFF0C\u518D\u9EDE\u5730\u5716\u6C7A\u5B9A\u7528\u5728\u54EA\u88E1\u3002", mercyMeter() + (allAwake(s) ? '<button type="button" id="fate-open" class="big" data-fate="open"><b>\u516D\u77F3\u9F4A\u805A</b><span>\u6C7A\u5B9A\u4E16\u754C\u7684\u547D\u904B</span></button>' : "") + stones + combos + (on.includes("time") ? rewindButton() : "") + (late ? shows : POWERS.map((p) => {
       const gap = Math.ceil(godCost(s, p.tool) - s.godPower);
-      return `<button type="button" id="cast-${p.tool}" data-tool="${p.tool}"${(gap > 0 || p.tool === "create" && createWait(s) > 0) && !(p.tool === "create" && s.shaping) && !(s.lesson !== void 0 && LESSONS[s.lesson] === p.tool) ? " disabled" : ""}><b>${p.name}<i>${p.tool === "create" && s.shaping || s.lesson !== void 0 && LESSONS[s.lesson] === p.tool ? "\u514D\u8CBB" : `\u795E\u529B ${godCost(s, p.tool)}`}</i></b><span>${p.tool === "create" && createWait(s) > 0 ? `\u525B\u9020\u904E\u4EBA\uFF0C\u518D\u7B49 ${createWait(s).toFixed(1)} \u5929` : gap > 0 ? `\u795E\u529B\u9084\u5DEE ${gap}\uFF0C\u7B49\u5B83\u56DE\u5FA9` : p.use}</span></button>`;
+      return `<button type="button" id="cast-${p.tool}" data-tool="${p.tool}"${(gap > 0 || p.tool === "create" && createWait(s) > 0) && !(p.tool === "create" && s.shaping) && !(s.lesson !== void 0 && LESSONS[s.lesson] === p.tool) ? " disabled" : ""}><b>${p.name}<i>${p.tool === "create" && s.shaping || s.lesson !== void 0 && LESSONS[s.lesson] === p.tool ? "\u514D\u8CBB" : `\u795E\u529B ${godCost(s, p.tool)}`}</i></b><span>${p.tool === "create" && createWait(s) > 0 ? `\u525B\u9020\u904E\u4EBA\uFF0C\u518D\u7B49 ${createWait(s).toFixed(1)} \u5929` : gap > 0 ? `\u795E\u529B\u9084\u5DEE ${gap}\uFF0C\u7B49\u5B83\u56DE\u5FA9` : `${s.talents[p.tool]} \u7D1A\u30FB${p.brief}`}</span></button>`;
     }).join("")));
   }
   function mercyMeter() {
@@ -23360,7 +23605,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const d2 = sim.rewindable;
     const left = STONE.rewinds - s.rewound;
     const ok = left > 0 && d2 >= 0.3 && s.tick >= s.relics.time.readyAt && s.godPower >= stoneCost(s);
-    return `<button type="button" id="rewind" data-rewind="1" style="box-shadow:inset 3px 0 ${STONES.time.color}"${ok ? "" : " disabled"}><b>\u6642\u9593\u5012\u6D41<i>\u795E\u529B ${stoneCost(s)}</i></b><span>${left <= 0 ? "\u9019\u4E00\u5C40\u7684\u6B21\u6578\u7528\u5B8C\u4E86" : d2 >= 0.3 ? `\u6574\u500B\u4E16\u754C\u56DE\u5230 ${d2.toFixed(1)} \u5929\u524D\uFF0C\u9019\u4E00\u5C40\u9084\u80FD\u7528 ${left} \u6B21` : "\u6B63\u5728\u8A18\u9304\u6642\u9593\uFF0C\u7A0D\u5F8C\u624D\u80FD\u4F7F\u7528"}</span></button>`;
+    return `<button type="button" id="rewind" data-rewind="1" style="box-shadow:inset 3px 0 ${STONES.time.color}"${ok ? "" : " disabled"}><b>\u6642\u9593\u5012\u6D41<i>\u795E\u529B ${stoneCost(s)}</i></b><span>${left <= 0 ? "\u9019\u4E00\u5C40\u7684\u6B21\u6578\u7528\u5B8C\u4E86" : d2 >= 0.3 ? `\u56DE\u5230 ${d2.toFixed(1)} \u5929\u524D\uFF0C\u9084\u80FD\u7528 ${left} \u6B21` : "\u6B63\u5728\u8A18\u9304\u6642\u9593\uFF0C\u7A0D\u5F8C\u624D\u80FD\u4F7F\u7528"}</span></button>`;
   }
   function openFate() {
     const s = sim.state;
@@ -23398,14 +23643,17 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       if (ui.card) ui.card.radius = 0;
       return;
     }
+    const shaping = !!sim.state.shaping;
     const r = sim.act(act.command);
     toast(r.message);
     if (r.ok) closeCard();
     if (r.ok && tool === "create" && sim.state.shaping) ui.power = "create";
     if (r.ok && tool === "create") {
       const e = sim.state.effects.filter((o) => o.kind === "create").at(-1);
-      if (e) view.centerOn({ x: e.x, y: e.y - 1 });
-      view.cam.zoom = Math.max(view.cam.zoom, 46);
+      if (!shaping) {
+        if (e) view.centerOn({ x: e.x, y: e.y - 1 });
+        view.cam.zoom = Math.max(view.cam.zoom, 46);
+      }
       if (ui.paused) setPaused(false);
     }
     refreshPanels();
@@ -23436,8 +23684,18 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     if (ui.power) closeCard();
     else openPowers();
   });
+  function upButton(tool) {
+    const s = sim.state;
+    if (s.lesson !== void 0 || s.shaping) return "";
+    const cost = talentCost(s, tool);
+    return `<button type="button" id="up-${tool}" data-up="${tool}" class="way"><b>\u53BB\u5F37\u5316\u300C${TALENTS[tool].name}\u300D<i>${s.talents[tool]}\uFF0F${TALENT_COST.length} \u7D1A</i></b><span>${cost ? `\u4E0B\u4E00\u7D1A\uFF1A${TALENTS[tool].desc}\u3002\u8981${costText(cost)}` : "\u5DF2\u7D93\u6EFF\u7D1A"}</span></button>`;
+  }
   $("card-acts").addEventListener("click", (e) => {
     const data = e.target.closest("button")?.dataset ?? {};
+    if (data["up"]) {
+      openTalent(data["up"]);
+      return;
+    }
     if (ui.zone && zoneClick(data)) return;
     const show = data["show"];
     if (show) {
@@ -23464,7 +23722,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const stone = data["stone"];
     if (stone) {
       ui.power = stone;
-      powerCard(STONES[stone].power, `${STONES[stone].use}\u3002\u9EDE\u5730\u5716\u5C31\u6703\u65BD\u653E\u3002`, "");
+      powerCard(STONES[stone].power, `${STONES[stone].use}\u3002${stoneEffect(sim.state, stone)}\u3002\u9EDE\u5730\u5716\u5C31\u6703\u65BD\u653E\u3002`, "");
       return;
     }
     if (data["rewind"]) {
@@ -23486,7 +23744,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const tool = data["tool"];
     if (tool) {
       ui.power = tool;
-      powerCard(POWERS.find((p) => p.tool === tool).name, `${POWERS.find((p) => p.tool === tool).use}\u3002\u9EDE\u5730\u5716\u5C31\u6703\u65BD\u653E\u3002`, "");
+      powerCard(POWERS.find((p) => p.tool === tool).name, `${POWERS.find((p) => p.tool === tool).use}\u3002\u9EDE\u5730\u5716\u5C31\u6703\u65BD\u653E\u3002`, upButton(tool));
       return;
     }
     const i = e.target.closest("button")?.dataset["act"];
@@ -23548,6 +23806,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     closeCard();
     powerCard(title, why, "");
     ui.card.acts = list.map((w) => ({ label: w.label, note: "", cost: "", enabled: w.ok, command: w.command }));
+    $("card").classList.remove("powers");
     $("card-acts").innerHTML = iconize(list.map((w, i) => `<button type="button" id="act-${i}" data-act="${i}" class="way"${w.ok ? "" : " disabled"}><b>${w.label}</b><span class="gain">\u5F97\u5230\u3000${w.gain}</span><span class="lose">\u4EE3\u50F9\u3000${w.lose}</span></button>`).join(""));
     return true;
   }
@@ -23622,9 +23881,19 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     else if ("deal" in act) openStock(act.deal, act.buy);
     else if ("eco" in act) pane("agent", `eco-${act.eco}`);
     else {
-      setTab("talent");
+      const t = talentTips(s).find((q) => talentSpare(s, q.id));
+      if (t) openTalent(t.id, "tip");
+      else {
+        ui.sub = "talent";
+        setTab("talent");
+      }
       toast(why);
     }
+  }
+  function openTalent(id, at3 = "talent") {
+    ui.sub = "talent";
+    setTab("talent");
+    hint(`${at3}-${id}`);
   }
   $("guide").addEventListener("click", () => {
     const a = advise(sim.state);
@@ -23712,7 +23981,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
   var SPEEDS = [1, 2, 3, 5];
   function setSpeed(n) {
     ui.speed = n;
-    for (const k of alerts.keys()) alerts.set(k, 0);
+    shownPace = n;
+    for (const k of [...alerts.keys(), ...urgent()]) alerts.set(k, 0);
   }
   $("pause").addEventListener("click", () => {
     if (ui.card) {
@@ -23726,10 +23996,9 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     setPaused(false);
   });
   var alerts = /* @__PURE__ */ new Map();
-  function pace(now) {
-    if (!ui.autoSlow || ui.speed === 1) return ui.speed;
+  function urgent() {
     const s = sim.state;
-    const keys2 = [
+    return [
       s.forecast && `\u9810\u5146${s.forecast.at}`,
       s.crisis && `\u707D\u52AB${s.crisis.start}`,
       s.visitor && `\u8A2A\u5BA2${s.visitor.until}`,
@@ -23737,6 +24006,10 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       s.shelters.some((b) => b.burning > 0) && "\u5931\u706B",
       s.clash && `\u5C0D\u5CD9${s.clash.until}`
     ].filter(Boolean);
+  }
+  function pace(now) {
+    if (!ui.autoSlow || ui.speed === 1) return ui.speed;
+    const keys2 = urgent();
     if (!keys2.includes("\u5931\u706B")) alerts.delete("\u5931\u706B");
     for (const k of keys2) if (!alerts.has(k)) alerts.set(k, now + 1e4);
     return keys2.some((k) => alerts.get(k) > now) ? 1 : ui.speed;
@@ -24059,6 +24332,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       ui.selected = null;
       ui.pick = null;
     }
+    if (t === "talent" && ui.tab !== t && stoneNews() && !freeTalent(sim.state)) ui.sub = "stone";
+    else if (t === "talent" && (eraIndex(sim.state) < 2 || freeTalent(sim.state))) ui.sub = "talent";
     if (ui.sheet && ui.tab === t && !wide.matches) setSheet(false);
     else setTab(t);
   });
@@ -24179,6 +24454,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const selling = buy === void 0 ? have > 0 : !buy;
     ticket = { r, buy: !selling, n: 0 };
     ticket.n = Math.min(tradeMax(), selling ? Math.max(10, Math.min(have, spare(s, r))) : lotOf(s, r));
+    $("card").classList.remove("powers");
     $("card").classList.add("trading");
     $("card-acts").innerHTML = `<div class="chart">${spark(t?.h ?? [1], 330, 54, true)}<small>\u8FD1 ${Math.max(1, Math.round((t?.h.length ?? 1) * 75 / CFG.dayTicks))} \u5929\u8D70\u52E2\uFF0C\u865B\u7DDA\u662F\u5E73\u5E38\u50F9</small></div><div class="ticket">
     <div class="pills"><button type="button" data-tk="sell">\u8CE3\u51FA</button><button type="button" data-tk="buy">\u8CB7\u9032</button></div>
@@ -24313,21 +24589,68 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     }).join("");
     return `<section><h3>\u5275\u4E16\u516D\u77F3\u3000${awake(s)}\uFF0F${STONE_IDS.length}</h3><p>${allAwake(s) ? "\u516D\u9846\u90FD\u9192\u4E86\u3002" : "\u5148\u627E\u5230\uFF0C\u518D\u9054\u6210\u689D\u4EF6\u624D\u80FD\u555F\u52D5\u3002\u53EF\u4EE5\u6162\u6162\u7D2F\u7A4D\uFF0C\u4E5F\u53EF\u4EE5\u8D70\u6377\u5F91\uFF0C\u4F46\u6377\u5F91\u6703\u7559\u4E0B\u50B7\u75D5\u3002"}</p>${s.grudge >= 1 ? `<div class="bar bad"><span>\u6028\u6068</span><i><u style="width:${s.grudge.toFixed(0)}%"></u></i><em>${Math.round(s.grudge)}</em></div>` : ""}${allAwake(s) ? '<button type="button" id="fate-go" class="fate" data-what="fate">\u6C7A\u5B9A\u4E16\u754C\u7684\u547D\u904B</button>' : ""}${rows}</section>`;
   }
+  function stoneNews() {
+    const s = sim.state;
+    return STONE_IDS.some((k) => s.relics[k].state === "clue" || stoneReady(s, k) || !!stoneNext(s, k)?.ok);
+  }
+  var seen2 = { n: 0, at: 0 };
+  function freshBuys() {
+    const s = sim.state;
+    const n = talentBuys(s);
+    if (s.tick < seen2.at) {
+      seen2.n = 0;
+      seen2.at = s.tick;
+    }
+    if (ui.sheet && ui.tab === "talent" && ui.sub === "talent") {
+      seen2.n = n;
+      seen2.at = s.tick;
+    } else if (n < seen2.n && s.tick - seen2.at > CFG.dayTicks) {
+      seen2.n = n;
+      seen2.at = s.tick;
+    }
+    return n > seen2.n ? n : 0;
+  }
+  function strongPane() {
+    const n = talentBuys(sim.state);
+    const on = (k) => `data-sub="${k}" aria-pressed="${ui.sub === k}"`;
+    return `<div class="pills subs"><button type="button" id="sub-talent" ${on("talent")}>\u5929\u8CE6${n ? `<em>\u53EF\u5347 ${n}</em>` : ""}</button><button type="button" id="sub-stone" ${on("stone")}>\u795E\u77F3${stoneNews() ? "<em>\u6709\u65B0\u6D88\u606F</em>" : ""}</button></div>${ui.sub === "stone" ? stonePane() : talentPane()}`;
+  }
+  function tipsSection() {
+    const s = sim.state;
+    const free2 = freeTalent(s);
+    const list = talentTips(s);
+    if (!list.length) return "";
+    return `<section class="tips"><h3>${free2 ? "\u7B2C\u4E00\u7D1A\u514D\u8CBB\uFF0C\u6311\u4E00\u9805" : "\u73FE\u5728\u6700\u503C\u5F97\u5347"}</h3>${list.map(({ id, why }) => {
+      const cost = talentCost(s, id);
+      const short = free2 ? [] : lacking(s, cost);
+      const note = short.length ? `<span class="lack">\u7F3A${short.map((l) => l.text).join("\u3001")}</span>` : talentSpare(s, id) ? "" : '<span class="lack">\u8CB7\u5F97\u8D77\uFF0C\u4F46\u6703\u52D5\u7528\u5B58\u7CE7\u6216\u5DE5\u7A0B\u8981\u7528\u7684\u7269\u8CC7</span>';
+      return `<div class="talent"><div><b>${TALENTS[id].name}<i>${s.talents[id]} \u7D1A</i></b><span class="why">${why}</span><span>${TALENTS[id].desc}</span>${note}</div><button type="button" id="tip-${id}" data-talent="${id}"${short.length ? " disabled" : ""}>${free2 ? "\u514D\u8CBB" : costText(cost).replaceAll("\u3001", "<br>")}</button></div>`;
+    }).join("")}</section>`;
+  }
   function talentPane() {
     const s = sim.state;
+    const free2 = freeTalent(s);
     const ids = Object.keys(TALENTS);
     const owned = ids.reduce((m, id) => m + s.talents[id], 0);
     const groups = [...new Set(ids.map((id) => TALENTS[id].group))];
     const have = ALL_RES.filter((r) => resOpen(s, r));
-    return `${stonePane()}<div class="have">${have.map((r) => `<span>${icon(r)}<b>${Math.floor(stockOf(s, r))}</b></span>`).join("")}</div><p>\u737B\u4E0A\u65CF\u4EBA\u8490\u96C6\u7684\u7269\u8CC7\u63DB\u53D6\u5929\u8CE6\u3002\u5DF2\u6709 ${owned} \u7D1A\uFF0C\u64C1\u6709\u8D8A\u591A\uFF0C\u4E0B\u4E00\u7D1A\u8D8A\u8CB4\u3002</p>${groups.map((g2) => `<section><h3>${g2}</h3>${ids.filter((id) => TALENTS[id].group === g2).map((id) => {
+    return `<div class="have">${have.map((r) => `<span>${icon(r)}<b>${Math.floor(stockOf(s, r))}</b></span>`).join("")}</div><p>\u737B\u4E0A\u65CF\u4EBA\u8490\u96C6\u7684\u7269\u8CC7\u63DB\u53D6\u5929\u8CE6\u3002\u5DF2\u6709 ${owned} \u7D1A\uFF0C\u64C1\u6709\u8D8A\u591A\uFF0C\u4E0B\u4E00\u7D1A\u8D8A\u8CB4\u3002</p>${tipsSection()}${groups.map((g2) => `<section><h3>${g2}</h3>${ids.filter((id) => TALENTS[id].group === g2).map((id) => {
       const lv = s.talents[id];
       const cost = talentCost(s, id);
-      const short = cost ? lacking(s, cost) : [];
-      return `<div class="talent"><div><b>${TALENTS[id].name}<i>${lv}\uFF0F${TALENT_COST.length} \u7D1A</i></b><span>\u6BCF\u7D1A\uFF1A${TALENTS[id].desc}${lv >= TALENT_SOFT ? "\uFF08\u7B2C 6 \u7D1A\u8D77\u6E1B\u534A\uFF09" : ""}</span>${short.length ? `<span class="lack">\u7F3A${short.map((l) => l.text).join("\u3001")}</span>` : ""}</div><button type="button" id="talent-${id}" data-talent="${id}"${cost && !short.length ? "" : " disabled"}>${cost ? costText(cost).replaceAll("\u3001", "<br>") : "\u6EFF\u7D1A"}</button></div>`;
+      const short = cost && !free2 ? lacking(s, cost) : [];
+      if (!talentUseful(s, id)) return `<div class="talent"><div><b>${TALENTS[id].name}<i>${lv}\uFF0F${TALENT_COST.length} \u7D1A</i></b><span>\u4EBA\u5011\u5DF2\u7D93\u4E0D\u9760\u795E\u529B\u904E\u65E5\u5B50\uFF0C\u5347\u4E86\u4E5F\u7528\u4E0D\u5230</span></div></div>`;
+      return `<div class="talent"><div><b>${TALENTS[id].name}<i>${lv}\uFF0F${TALENT_COST.length} \u7D1A</i></b><span>\u6BCF\u7D1A\uFF1A${TALENTS[id].desc}${lv >= TALENT_SOFT ? "\uFF08\u7B2C 6 \u7D1A\u8D77\u6E1B\u534A\uFF09" : ""}</span>${short.length ? `<span class="lack">\u7F3A${short.map((l) => l.text).join("\u3001")}</span>` : ""}</div><button type="button" id="talent-${id}" data-talent="${id}"${cost && !short.length ? "" : " disabled"}>${cost ? free2 ? "\u514D\u8CBB" : costText(cost).replaceAll("\u3001", "<br>") : "\u6EFF\u7D1A"}</button></div>`;
     }).join("")}</section>`).join("")}`;
   }
   $("pane-talent").addEventListener("click", (e) => {
     const d2 = e.target.closest("button")?.dataset ?? {};
+    if (d2["sub"]) {
+      ui.sub = d2["sub"];
+      pressing = false;
+      refreshPanels();
+      $("pane-talent").scrollTop = 0;
+      return;
+    }
     if (d2["cut"]) {
       toast(sim.act({ do: "cut", id: d2["cut"] }).message);
       pressing = false;
@@ -24754,7 +25077,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     const was = dayMark;
     dayMark = now;
     if (!dailyOn || s.shaping) return;
-    const sign5 = (v) => (v = Math.round(v), v > 0 ? `+${v}` : String(v));
+    const sign5 = (v) => signed(v);
     const big = s.events.filter((e) => e.id > was.ev && (e.kind === "danger" || e.kind === "tech" || e.kind === "god")).at(-1);
     const bits = [`\u4EBA\u53E3 ${sign5(now.folk - was.folk)}`, `\u7CE7\u98DF ${sign5(now.food - was.food)}`, now.births > was.births ? `\u51FA\u751F ${now.births - was.births}` : "", now.deaths > was.deaths ? `\u901D\u53BB ${now.deaths - was.deaths}` : ""].filter(Boolean);
     const chip = (name, v, good = v >= 0) => `<em class="${v === 0 ? "" : good ? "up" : "down"}">${name} ${sign5(v)}</em>`;
@@ -24811,16 +25134,21 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
   var LESSON_TEXT = {
     rain: { name: "\u7518\u9716", where: "\u9EDE\u6A39\u6797\u908A\u6216\u6F3F\u679C\u53E2", why: "\u96E8\u6703\u50AC\u751F\u6F3F\u679C\u3001\u8B93\u6A39\u9577\u56DE\u4F86\uFF0C\u65F1\u707D\u6642\u9084\u80FD\u7559\u4E0B\u6C34\u7AAA" },
     inspire: { name: "\u5929\u555F", where: "\u9EDE\u7070\u8272\u7684\u77F3\u982D\u9732\u982D", why: "\u5149\u7167\u9032\u7926\u8108\uFF0C\u77F3\u982D\u6703\u8B8A\u5F97\u53C8\u5927\u53C8\u6EFF\uFF1B\u9EDE\u751F\u75C5\u7684\u4EBA\u80FD\u6CBB\u75C5" },
-    quake: { name: "\u5730\u9707", where: "\u9EDE\u9060\u96E2\u7BDD\u706B\u3001\u6C92\u4EBA\u4E5F\u6C92\u623F\u5B50\u7684\u8352\u5730", why: "\u5927\u5730\u88C2\u958B\u6703\u9732\u51FA\u7926\u8108\uFF1B\u6575\u4EBA\u4F86\u6642\u4E5F\u80FD\u628A\u4ED6\u5011\u9707\u6563" }
+    quake: { name: "\u5730\u9707", where: "\u9EDE\u9060\u96E2\u7BDD\u706B\u3001\u6C92\u4EBA\u4E5F\u6C92\u623F\u5B50\u7684\u8352\u5730", why: "\u5927\u5730\u88C2\u958B\u6703\u9732\u51FA\u7926\u8108\uFF1B\u6575\u4EBA\u4F86\u6642\u4E5F\u80FD\u628A\u4ED6\u5011\u9707\u6563" },
+    talent: { name: "\u5F37\u5316", where: "\u6311\u4E00\u9805\u5929\u8CE6\u5347\u7D1A", why: "\u9019\u6B21\u514D\u8CBB\uFF0C\u4E4B\u5F8C\u8981\u7528\u65CF\u4EBA\u8490\u96C6\u7684\u7269\u8CC7\u4F86\u63DB" }
   };
   function drawLesson() {
     const s = sim.state;
     const tool = LESSONS[s.lesson];
     const L2 = LESSON_TEXT[tool];
+    const last = tool === "talent";
     document.body.classList.add("shaping");
     $("coach").hidden = false;
-    const step = ui.power === tool ? `<b>${L2.where}</b>\u3002${L2.why}\u3002` : ui.power === "menu" ? `<b>\u9078\u300C${L2.name}\u300D</b>\u3002\u6559\u5B78\u4E2D\u65BD\u653E\u514D\u8CBB\u3002` : `<b>\u9EDE\u5DE6\u4E0B\u300C\u795E\u529B\u300D</b>\uFF0C\u8A66\u8A66\u300C${L2.name}\u300D\u3002`;
-    $("coach").innerHTML = `<div>\u795E\u529B\u6559\u5B78 ${s.lesson + 1}\uFF0F${LESSONS.length}\uFF1A${L2.name}\u3000${step}</div><div class="roles"><button type="button" data-skip="1" style="grid-column:4">\u8DF3\u904E\u6559\u5B78</button></div>`;
+    const open2 = ui.sheet && ui.tab === "talent" && ui.sub === "talent";
+    document.body.classList.toggle("growing", last);
+    document.body.classList.toggle("grow-open", open2);
+    const step = last ? open2 ? `<b>${L2.where}</b>\u3002${L2.why}\u3002` : "<b>\u9EDE\u4E0B\u65B9\u767C\u4EAE\u7684\u300C\u5F37\u5316\u300D</b>\uFF0C\u4F60\u7684\u795E\u529B\u548C\u65CF\u4EBA\u90FD\u80FD\u8B8A\u5F37\u3002" : ui.power === tool ? `<b>${L2.where}</b>\u3002${L2.why}\u3002` : ui.power === "menu" ? `<b>\u9078\u300C${L2.name}\u300D</b>\u3002\u6559\u5B78\u4E2D\u65BD\u653E\u514D\u8CBB\u3002` : `<b>\u9EDE\u5DE6\u4E0B\u300C\u795E\u529B\u300D</b>\uFF0C\u8A66\u8A66\u300C${L2.name}\u300D\u3002`;
+    $("coach").innerHTML = `<div>\u795E\u529B\u6559\u5B78 ${s.lesson + 1}\uFF0F${LESSONS.length}\uFF1A${L2.name}\u3000${step}</div><div class="roles"><button type="button" data-skip="1" style="grid-column:${last ? "3/5" : "4"}">${last ? "\u8DF3\u904E\uFF0C\u4E0D\u8981\u514D\u8CBB\u5347\u7D1A" : "\u8DF3\u904E\u6559\u5B78"}</button></div>`;
   }
   $("coach").addEventListener("click", (e) => {
     if (e.target.closest("[data-skip]")) {
@@ -24830,6 +25158,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     }
   });
   function drawCoach() {
+    document.body.classList.remove("growing", "grow-open");
     if (!$("cover").hidden) {
       $("coach").hidden = true;
       document.body.classList.remove("shaping");
@@ -24906,12 +25235,16 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
       ui.tab = "world";
       setSheet(false);
     }
-    $("tab-talent").classList.toggle("dot", STONE_IDS.some((k) => s.relics[k].state === "clue" || stoneReady(s, k)));
+    {
+      const n = freshBuys();
+      setHTML("tab-talent", `\u5F37\u5316${n ? `<em class="cnt" aria-label="\u53EF\u5347 ${n} \u7D1A">${n}</em>` : ""}`);
+      $("tab-talent").classList.toggle("dot", !n && stoneNews());
+    }
     announce();
     if (!ui.sheet) return;
     drawFocus();
     if (ui.tab === "world") setHTML("world-body", worldPane());
-    else if (ui.tab === "talent") setHTML("pane-talent", talentPane());
+    else if (ui.tab === "talent") setHTML("pane-talent", strongPane());
     else if (ui.tab === "globe") globePane();
     else if (ui.tab === "agent") setHTML("pane-agent", agentPane());
     else if (ui.tab === "policy") setHTML("pane-policy", policyPane());
@@ -25281,8 +25614,8 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     achAt = now;
     const s = sim.state;
     if (s.outcome !== "playing" && s.outcome !== "won" && s.outcome !== "lost") return;
-    const fresh2 = checkAch(s, dayOf(s.tick));
-    if (fresh2.length) achToast(fresh2);
+    const fresh3 = checkAch(s, dayOf(s.tick));
+    if (fresh3.length) achToast(fresh3);
   }
   $("begin").addEventListener("click", () => restart(pickLevel));
   for (const o of document.querySelectorAll("[data-back]")) o.addEventListener("click", () => page("menu"));
@@ -25540,7 +25873,7 @@ aside{border-top:2px solid #d99a2b}h3{color:var(--gold)}.pills button{background
     }
     {
       const s = sim.state;
-      const sig = `${s.shaping ?? 0}|${s.lesson ?? -1}|${ui.power}|${$("cover").hidden}`;
+      const sig = `${s.shaping ?? 0}|${s.lesson ?? -1}|${ui.power}|${$("cover").hidden}|${ui.sheet && ui.tab}|${ui.sub}`;
       if (sig !== coachSig) {
         coachSig = sig;
         drawCoach();
